@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -9,109 +10,108 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101114;color:#f5f5f7;font-family:Arial,Helvetica,sans-serif;font-size:16px}
-button,input,select,textarea{font-family:Arial,Helvetica,sans-serif;font-size:15px}
+body{margin:0;background:#101114;color:#f5f5f7;font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font-family:Arial,Helvetica,sans-serif;font-size:14px}
 button{cursor:pointer}
 .shell{max-width:1450px;margin:auto;padding:25px}
 header{overflow:hidden;margin-bottom:30px}
-.logo{float:left;font-size:28px;font-weight:bold;letter-spacing:-1px}
+.logo{float:left;font-size:26px;font-weight:bold;letter-spacing:-1px}
 .logo span{color:#a6d9b2}
-.header-right{float:right;text-align:right;color:#a5a6af;font-size:14px;line-height:1.6}
+.header-right{float:right;text-align:right;color:#999ba6;font-size:12px}
 .hero{overflow:hidden;margin-bottom:28px;padding:8px 0}
-.hero h1{font-size:44px;letter-spacing:-2px;margin:0 0 8px}
-.hero p{margin:0;color:#a5a6af;font-size:16px}
-.clock{float:right;font-size:54px;font-weight:bold;letter-spacing:-2px;margin-top:3px}
+.hero h1{font-size:42px;letter-spacing:-2px;margin:0 0 7px}
+.hero p{margin:0;color:#999ba6}
+.clock{float:right;font-size:48px;font-weight:bold;letter-spacing:-2px;margin-top:3px}
 .grid{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:stretch;align-items:stretch;margin-right:-10px}
-.card{width:49%;-webkit-flex:0 0 49%;flex:0 0 49%;margin:0 1% 18px 0;padding:22px;background:#191a1f;border:1px solid #303139;border-radius:18px;min-height:190px;font-size:16px}
-.card-head{overflow:hidden;margin-bottom:17px}
-.card h2{float:left;font-size:20px;margin:0;font-weight:bold}
-.eyebrow{float:right;font-size:12px;color:#a5a6af;text-transform:uppercase;letter-spacing:1px}
-.muted,.small{color:#a5a6af}
-.small{font-size:14px;line-height:1.5}
-.big-number{font-size:42px;font-weight:bold}
+.card{display:block;width:49%;-webkit-flex:0 0 49%;flex:0 0 49%;margin:0 1% 17px 0;padding:20px;background:#191a1f;border:1px solid #303139;border-radius:18px;min-height:190px;font-size:14px}
+.card-head{overflow:hidden;margin-bottom:16px}
+.card h2{float:left;font-size:17px;margin:0;font-weight:bold}
+.eyebrow{float:right;font-size:10px;color:#999ba6;text-transform:uppercase;letter-spacing:1px}
+.muted,.small{color:#999ba6}
+.small{font-size:12px;line-height:1.5}
+.big-number{font-size:36px;font-weight:bold}
 .weather-main{overflow:hidden}
-.weather-icon{float:left;font-size:48px;margin-right:16px}
+.weather-icon{float:left;font-size:43px;margin-right:15px}
 .weather-details{margin-top:20px}
-.weather-details span{font-size:14px;color:#a5a6af;margin-right:15px;display:inline-block}
-.action{border:1px solid #383941;background:#25262e;color:#f5f5f7;border-radius:9px;padding:10px 13px;font-size:14px}
+.weather-details span{font-size:13px;color:#999ba6;margin-right:15px}
+.action{border:1px solid #303139;background:#22232a;color:#f5f5f7;border-radius:9px;padding:9px 12px;font-size:12px}
 .action.primary{background:#a6d9b2;color:#142019;border-color:#a6d9b2;font-weight:bold}
 .action.danger{color:#ff9292}
 .actions{margin-top:15px}
-.widget-link{color:#a6d9b2;font-size:14px;background:none;border:0;padding:7px 4px}
-.event-line,.task-line,.shop-line,.news-line{padding:11px 0;border-top:1px solid #303139;overflow:hidden}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:9px}
+.widget-link{color:#a6d9b2;font-size:12px;background:none;border:0;padding:5px}
+.event-line,.task-line,.shop-line,.news-line{padding:10px 0;border-top:1px solid #303139;overflow:hidden}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
 .event-info,.news-info{display:inline-block;vertical-align:middle;width:70%}
-.event-info strong,.news-info strong{display:block;font-size:15px}
-.event-info small,.news-info small{color:#a5a6af;font-size:13px;display:block;margin-top:4px}
-.quote{font-size:21px;line-height:1.5}
-.quote-author{font-size:14px;color:#a5a6af;margin-top:13px}
-.notes-area{width:100%;min-height:130px;resize:vertical;background:#25262e;border:1px solid #383941;border-radius:10px;padding:13px;color:white;font-size:15px;line-height:1.5}
+.event-info strong,.news-info strong{display:block;font-size:13px}
+.event-info small,.news-info small{color:#999ba6;font-size:11px;display:block;margin-top:3px}
+.quote{font-size:19px;line-height:1.45}
+.quote-author{font-size:12px;color:#999ba6;margin-top:12px}
+.notes-area{width:100%;min-height:120px;resize:vertical;background:#22232a;border:1px solid #303139;border-radius:10px;padding:12px;color:white}
 .task-input,.shop-input{overflow:hidden;margin-bottom:10px}
 .task-input input,.shop-input input{width:75%;float:left}
 .task-input button,.shop-input button{float:right}
-input,select,textarea{background:#25262e;border:1px solid #383941;border-radius:9px;padding:11px;color:white;width:100%;margin-bottom:7px}
-input:focus,select:focus,textarea:focus{border-color:#a6d9b2;outline:none}
-.task-line span,.shop-line span{display:inline-block;width:65%;font-size:15px;vertical-align:middle}
+input,select,textarea{background:#22232a;border:1px solid #303139;border-radius:9px;padding:10px;color:white;width:100%;margin-bottom:6px}
+input:focus,select:focus,textarea:focus{border-color:#a6d9b2}
+.task-line span,.shop-line span{display:inline-block;width:65%;font-size:13px;vertical-align:middle}
 .task-line.done span,.shop-line.done span{text-decoration:line-through;color:#999ba6}
-.check{width:17px;height:17px;vertical-align:middle;margin-right:9px}
-.calc-display{background:#25262e;border:1px solid #383941;padding:17px;border-radius:10px;text-align:right;font-size:29px;min-height:65px;margin-bottom:11px;overflow:hidden}
+.check{width:16px;height:16px;vertical-align:middle;margin-right:8px}
+.calc-display{background:#22232a;border:1px solid #303139;padding:16px;border-radius:10px;text-align:right;font-size:26px;min-height:60px;margin-bottom:10px;overflow:hidden}
 .calc-grid{overflow:hidden}
-.calc-grid button{float:left;width:23%;margin:1%;padding:15px 3px;border:0;border-radius:8px;background:#25262e;color:white;font-size:17px}
+.calc-grid button{float:left;width:23%;margin:1%;padding:13px 3px;border:0;border-radius:8px;background:#22232a;color:white}
 .calc-grid button.operator{color:#a6d9b2}
-.footer{padding:25px 0;text-align:center;color:#777984;font-size:13px}
-.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:#000b;display:none;z-index:10;padding:12px;overflow:auto}
+.footer{padding:25px 0;text-align:center;color:#676974;font-size:11px}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);display:none;z-index:10;padding:12px;overflow:auto}
 .modal.open{display:block}
-.modal-box{background:#191a1f;border:1px solid #303139;border-radius:17px;width:100%;max-width:1000px;margin:10px auto;padding:20px;max-height:none;overflow:visible}
+.modal-box{background:#191a1f;border:1px solid #303139;border-radius:17px;width:100%;max-width:1000px;margin:10px auto;padding:18px;max-height:none;overflow:visible}
 .modal-top{overflow:hidden;margin-bottom:18px}
-.modal-top h2{float:left;margin:5px 0;font-size:24px}
+.modal-top h2{float:left;margin:5px 0;font-size:22px}
 .modal-top button{float:right}
 .calendar-layout{overflow:hidden}
 .calendar-left{float:left;width:58%;padding-right:15px}
 .calendar-right{float:right;width:40%}
 .month-nav{overflow:hidden;margin-bottom:12px}
-.month-nav strong{display:inline-block;text-align:center;width:65%;font-size:18px}
-.month-nav button{background:#25262e;color:white;border:1px solid #383941;border-radius:8px;padding:9px 14px}
+.month-nav strong{display:inline-block;text-align:center;width:65%;font-size:16px}
+.month-nav button{background:#22232a;color:white;border:1px solid #303139;border-radius:8px;padding:8px 13px}
 .month-nav button:first-child{float:left}
 .month-nav button:last-child{float:right}
 .weekdays,.calendar-days{overflow:hidden}
-.weekdays div{float:left;width:14.28%;text-align:center;color:#a5a6af;font-size:13px;padding:8px 0}
-.day{float:left;width:13.5%;margin:.35%;height:55px;background:#25262e;border:1px solid transparent;color:white;border-radius:7px;padding:5px;text-align:left;position:relative}
+.weekdays div{float:left;width:14.28%;text-align:center;color:#999ba6;font-size:11px;padding:7px 0}
+.day{float:left;width:13.5%;margin:.35%;height:55px;background:#22232a;border:1px solid transparent;color:white;border-radius:7px;padding:5px;text-align:left;position:relative}
 .day.other{opacity:.35}
 .day.selected{border-color:#a6d9b2;background:#26332b}
 .day.today{color:#a6d9b2}
-.day-num{display:block;font-size:14px}
+.day-num{display:block;font-size:12px}
 .day-dots{display:block;margin-top:10px}
 .day-dots i{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:3px}
-.agenda{background:#25262e;border-radius:12px;padding:14px}
-.agenda h3{margin:0 0 12px;font-size:17px}
+.agenda{background:#22232a;border-radius:12px;padding:13px}
+.agenda h3{margin:0 0 12px;font-size:15px}
 .form-grid{overflow:hidden}
 .form-grid>div{float:left;width:48%;margin-right:2%}
 .form-grid .full{width:98%}
-label{display:block;font-size:13px;color:#a5a6af;margin-bottom:6px}
+label{display:block;font-size:11px;color:#999ba6;margin-bottom:5px}
 .form-actions{margin-top:10px}
 .hidden{display:none!important}
 .calendar-tools{overflow:hidden;margin-bottom:12px}
 .calendar-tools input{float:left;width:70%}
 .filter-row{margin:10px 0}
-.filter-chip{border:1px solid #383941;border-radius:20px;padding:7px 11px;background:transparent;color:#a5a6af;font-size:13px;margin:2px}
+.filter-chip{border:1px solid #303139;border-radius:20px;padding:6px 9px;background:transparent;color:#999ba6;font-size:11px;margin:2px}
 .filter-chip.active{border-color:#a6d9b2;color:#a6d9b2}
 @media(max-width:650px){
  .shell{padding:15px 11px}
  .grid{display:block;margin:0}
  .card{display:block;width:100%;margin:0 0 14px 0;min-height:175px}
  .hero h1{font-size:34px}
- .clock{font-size:37px}
+ .clock{font-size:34px}
  .calendar-left,.calendar-right{float:none;width:100%;padding:0;margin-bottom:15px}
  .day{height:45px}
  .modal-box{padding:12px}
- .header-right{font-size:11px}
+ .header-right{font-size:10px}
 }
 </style>
 </head>
 
 <body>
 <div class="shell">
-
 <header>
  <div class="logo">home<span>view</span></div>
  <div class="header-right">DEIN ZUHAUSE. DEIN ÜBERBLICK.<br><span id="headerDate"></span></div>
@@ -125,7 +125,6 @@ label{display:block;font-size:13px;color:#a5a6af;margin-bottom:6px}
 </section>
 
 <main class="grid">
-
 <section class="card">
  <div class="card-head"><h2>Wetter</h2><span class="eyebrow">Wien-Döbling</span></div>
  <div class="weather-main">
@@ -137,7 +136,7 @@ label{display:block;font-size:13px;color:#a5a6af;margin-bottom:6px}
   <span id="feels">Gefühlt: --°</span>
   <span id="wind">Wind: -- km/h</span>
  </div>
- <div class="small" id="weatherUpdate">Wetterdaten werden geladen ...</div>
+ <div class="small" id="weatherUpdate">Wetterdaten von Open-Meteo</div>
  <button class="widget-link" onclick="loadWeather()">Aktualisieren ↻</button>
 </section>
 
@@ -180,9 +179,22 @@ label{display:block;font-size:13px;color:#a5a6af;margin-bottom:6px}
 </section>
 
 <section class="card">
- <div class="card-head"><h2>NBA</h2><span class="eyebrow">Letzte Ergebnisse</span></div>
+ <div class="card-head"><h2>NBA</h2><span class="eyebrow">Endergebnisse</span></div>
  <div id="nbaScores"><div class="small">Lade NBA-Daten ...</div></div>
  <button class="widget-link" onclick="loadNBA()">Aktualisieren ↻</button>
+</section>
+
+<section class="card">
+ <div class="card-head"><h2>Nachrichten</h2><span class="eyebrow">ORF</span></div>
+ <div id="newsList"><div class="small">Lade Schlagzeilen ...</div></div>
+ <button class="widget-link" onclick="loadNews()">Neu laden ↻</button>
+</section>
+
+<section class="card">
+ <div class="card-head"><h2>Zitat des Tages</h2><span class="eyebrow">Inspiration</span></div>
+ <div class="quote" id="quoteText"></div>
+ <div class="quote-author" id="quoteAuthor"></div>
+ <button class="widget-link" onclick="newQuote()">Neues Zitat ↻</button>
 </section>
 
 <section class="card">
@@ -211,25 +223,12 @@ label{display:block;font-size:13px;color:#a5a6af;margin-bottom:6px}
   <button class="operator" onclick="calcResult()">=</button>
  </div>
 </section>
-
-<section class="card">
- <div class="card-head"><h2>Nachrichten</h2><span class="eyebrow">ORF</span></div>
- <div id="newsList"><div class="small">Lade Schlagzeilen ...</div></div>
- <button class="widget-link" onclick="loadNews()">Neu laden ↻</button>
-</section>
-
-<section class="card">
- <div class="card-head"><h2>Zitat des Tages</h2><span class="eyebrow">Inspiration</span></div>
- <div class="quote" id="quoteText"></div>
- <div class="quote-author" id="quoteAuthor"></div>
- <button class="widget-link" onclick="newQuote()">Neues Zitat ↻</button>
-</section>
-
 </main>
+
 <div class="footer">HOMEVIEW · Ein gemeinsamer Überblick für Zuhause</div>
 </div>
 
-<!-- FAMILY KALENDER -->
+<!-- KALENDER -->
 <div class="modal" id="calendarModal">
 <div class="modal-box">
  <div class="modal-top">
@@ -327,48 +326,79 @@ label{display:block;font-size:13px;color:#a5a6af;margin-bottom:6px}
 </div>
 
 <script>
+/* GRUNDFUNKTIONEN */
 function byId(id){return document.getElementById(id)}
+
 function readData(key,fallback){
- try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}
- catch(e){return fallback}
+ try{
+  var v=localStorage.getItem(key);
+  return v?JSON.parse(v):fallback;
+ }catch(e){return fallback}
 }
+
 function saveData(key,value){
- try{localStorage.setItem(key,JSON.stringify(value));return true}
- catch(e){alert("Speichern ist in diesem Browser nicht möglich.");return false}
+ try{
+  localStorage.setItem(key,JSON.stringify(value));
+  return true;
+ }catch(e){
+  alert("Speichern ist in diesem Browser nicht möglich.");
+  return false;
+ }
 }
+
 function pad(n){return n<10?"0"+n:String(n)}
 function dateKey(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
 function today(){return dateKey(new Date())}
+
 function safe(s){
  return String(s===null||s===undefined?"":s)
- .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
- .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+ .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+ .replace(/>/g,"&gt;").replace(/"/g,"&quot;")
+ .replace(/'/g,"&#39;");
 }
+
+function parseDateKey(s){
+ var p=String(s).split("-");
+ return new Date(Number(p[0]),Number(p[1])-1,Number(p[2]),12,0,0);
+}
+
 function niceDate(s,opts){
- var d=new Date(s+"T12:00:00");
+ var d=parseDateKey(s);
  if(isNaN(d.getTime()))return s;
  return d.toLocaleDateString("de-AT",opts||{weekday:"short",day:"numeric",month:"short"});
 }
+
 function sortEvents(a,b){
- var aa=a.date+" "+(a.start||"00:00"),bb=b.date+" "+(b.start||"00:00");
+ var aa=a.date+" "+(a.start||"00:00");
+ var bb=b.date+" "+(b.start||"00:00");
  return aa<bb?-1:(aa>bb?1:0);
 }
 
 /* UHR UND BEGRÜSSUNG */
 function easterDate(year){
- var a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4;
- var f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30;
- var i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
- var month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+ var a=year%19,b=Math.floor(year/100),c=year%100;
+ var d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25);
+ var g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30;
+ var i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7;
+ var m=Math.floor((a+11*h+22*l)/451);
+ var month=Math.floor((h+l-7*m+114)/31);
+ var day=((h+l-7*m+114)%31)+1;
  return new Date(year,month-1,day);
 }
-function sameDay(a,b){return a.getDate()===b.getDate()&&a.getMonth()===b.getMonth()}
+
+function sameDay(a,b){
+ return a.getDate()===b.getDate()&&a.getMonth()===b.getMonth();
+}
+
 function getGreeting(d){
- var h=d.getHours(),e=easterDate(d.getFullYear()),e2=new Date(e.getTime());
- e2.setDate(e2.getDate()+1);
+ var h=d.getHours();
+ var easter=easterDate(d.getFullYear());
+ var easterEnd=new Date(easter.getTime());
+ easterEnd.setDate(easterEnd.getDate()+1);
  if(d.getMonth()===11&&d.getDate()===24)return ["Frohe Weihnachten! 🎄","Schön, dass du da bist."];
- if(d.getMonth()===11&&(d.getDate()===25||d.getDate()===26))return ["Schöne Feiertage! ✨","Alles Wichtige auf einen Blick."];
- if(sameDay(d,e)||sameDay(d,e2))return ["Frohe Ostern! 🐣","Ich wünsche dir schöne Feiertage."];
+ if(d.getMonth()===11&&d.getDate()===25)return ["Frohe Weihnachten! 🎄","Ich wünsche dir einen schönen Feiertag."];
+ if(d.getMonth()===11&&d.getDate()===26)return ["Schöne Feiertage! ✨","Alles Wichtige auf einen Blick."];
+ if(sameDay(d,easter)||sameDay(d,easterEnd))return ["Frohe Ostern! 🐣","Ich wünsche dir schöne Feiertage."];
  if(h<5)return ["Gute Nacht. 🌙","Alles Wichtige auf einen Blick."];
  if(h<10)return ["Guten Morgen. ☀️","Starte gut in den Tag."];
  if(h<12)return ["Schönen Vormittag. 🌤️","Alles Wichtige auf einen Blick."];
@@ -377,14 +407,19 @@ function getGreeting(d){
  if(h<22)return ["Guten Abend. 🌆","Lass den Tag gemütlich ausklingen."];
  return ["Gute Nacht. 🌙","Zeit, den Tag ausklingen zu lassen."];
 }
+
 function updateClock(){
- var d=new Date(),g=getGreeting(d);
+ var d=new Date();
  byId("clock").innerHTML=pad(d.getHours())+":"+pad(d.getMinutes());
  byId("headerDate").innerHTML=d.toLocaleDateString("de-AT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  byId("calendarToday").innerHTML=niceDate(today(),{weekday:"long",day:"numeric",month:"long"});
- byId("greeting").innerHTML=g[0];byId("greetingText").innerHTML=g[1];
+ var greeting=getGreeting(d);
+ byId("greeting").innerHTML=greeting[0];
+ byId("greetingText").innerHTML=greeting[1];
 }
-updateClock();setInterval(updateClock,1000);
+updateClock();
+setInterval(updateClock,1000);
+
 function fullscreenInfo(){
  alert("Für eine möglichst große Ansicht: Öffne diese Seite in Safari, tippe auf Teilen und wähle „Zum Home-Bildschirm“. Starte Homeview anschließend über das Symbol.");
 }
@@ -392,13 +427,20 @@ function fullscreenInfo(){
 /* KALENDER */
 var events=readData("homeview_events_v3",[]);
 if(!Array.isArray(events))events=[];
-var selectedDate=today(),viewDate=new Date(),editingId=null,calendarFilter="Alle";
+var selectedDate=today();
+var viewDate=new Date();
+var editingId=null;
+var calendarFilter="Alle";
 var colors={Schule:"#83d6a0",Privat:"#8eb8ff",Geburtstag:"#f4b77b",Sport:"#c3a5ff"};
 
-function openCalendar(){byId("calendarModal").className="modal open";renderCalendar()}
+function openCalendar(){
+ byId("calendarModal").className="modal open";
+ renderCalendar();
+}
 function closeCalendar(){byId("calendarModal").className="modal"}
 function changeMonth(n){viewDate.setMonth(viewDate.getMonth()+n);renderCalendar()}
 function goToday(){selectedDate=today();viewDate=new Date();renderCalendar()}
+
 function setFilter(f,button){
  calendarFilter=f;
  var bs=byId("categoryFilters").getElementsByTagName("button");
@@ -406,104 +448,187 @@ function setFilter(f,button){
  if(button)button.className="filter-chip active";
  renderCalendar();
 }
+
 function filteredEvents(){
- var q=byId("calendarSearch").value.toLowerCase(),out=[];
+ var q=byId("calendarSearch").value.toLowerCase();
+ var out=[];
  for(var i=0;i<events.length;i++){
-  var e=events[i];if(!e||!e.date)continue;
-  var hay=((e.title||"")+" "+(e.person||"")+" "+(e.location||"")+" "+(e.description||"")).toLowerCase();
-  if((calendarFilter==="Alle"||e.category===calendarFilter)&&(!q||hay.indexOf(q)!==-1))out.push(e);
+  var e=events[i];
+  if(!e||!e.date)continue;
+  var hay=(e.title||"")+" "+(e.person||"")+" "+(e.location||"")+" "+(e.description||"");
+  if((calendarFilter==="Alle"||e.category===calendarFilter)&&(!q||hay.toLowerCase().indexOf(q)!==-1))out.push(e);
  }
  return out;
 }
+
 function renderCalendar(){
  byId("monthTitle").innerHTML=viewDate.toLocaleDateString("de-AT",{month:"long",year:"numeric"});
- var first=new Date(viewDate.getFullYear(),viewDate.getMonth(),1),offset=(first.getDay()+6)%7;
- var start=new Date(first);start.setDate(first.getDate()-offset);
- var wrap=byId("calendarDays");wrap.innerHTML="";
+ var first=new Date(viewDate.getFullYear(),viewDate.getMonth(),1);
+ var offset=(first.getDay()+6)%7;
+ var start=new Date(first);
+ start.setDate(first.getDate()-offset);
+ var wrap=byId("calendarDays");
+ wrap.innerHTML="";
  var visible=filteredEvents();
+
  for(var i=0;i<42;i++){
-  var d=new Date(start);d.setDate(start.getDate()+i);var key=dateKey(d),dayEvents=[];
+  var d=new Date(start);
+  d.setDate(start.getDate()+i);
+  var key=dateKey(d);
+  var dayEvents=[];
   for(var j=0;j<visible.length;j++)if(visible[j].date===key)dayEvents.push(visible[j]);
-  var b=document.createElement("button");b.type="button";b.className="day";
+
+  var b=document.createElement("button");
+  b.type="button";
+  b.className="day";
   if(d.getMonth()!==viewDate.getMonth())b.className+=" other";
   if(key===selectedDate)b.className+=" selected";
   if(key===today())b.className+=" today";
-  var num=document.createElement("span");num.className="day-num";num.innerHTML=d.getDate();b.appendChild(num);
-  var dots=document.createElement("span");dots.className="day-dots";var seen={};
+
+  var num=document.createElement("span");
+  num.className="day-num";
+  num.innerHTML=d.getDate();
+  b.appendChild(num);
+
+  var dots=document.createElement("span");
+  dots.className="day-dots";
+  var seen={};
   for(var k=0;k<dayEvents.length;k++){
    var cat=dayEvents[k].category||"Privat";
-   if(!seen[cat]){seen[cat]=true;var dot=document.createElement("i");dot.style.background=colors[cat]||"#aaa";dots.appendChild(dot)}
+   if(!seen[cat]){
+    seen[cat]=true;
+    var dot=document.createElement("i");
+    dot.style.background=colors[cat]||"#aaa";
+    dots.appendChild(dot);
+   }
   }
   b.appendChild(dots);
   b.onclick=(function(k){return function(){selectedDate=k;renderCalendar()}})(key);
   wrap.appendChild(b);
  }
- renderDayEvents();renderUpcoming();
+ renderDayEvents();
+ renderUpcoming();
 }
+
 function renderDayEvents(){
  byId("agendaTitle").innerHTML=niceDate(selectedDate,{weekday:"long",day:"numeric",month:"long"});
- var box=byId("dayEvents");box.innerHTML="";
- var list=filteredEvents(),arr=[];
+ var box=byId("dayEvents");
+ box.innerHTML="";
+ var list=filteredEvents();
+ var arr=[];
  for(var i=0;i<list.length;i++)if(list[i].date===selectedDate)arr.push(list[i]);
  arr.sort(sortEvents);
- if(!arr.length){box.innerHTML='<div class="small">Keine passenden Termine an diesem Tag.</div>';return}
+
+ if(!arr.length){
+  box.innerHTML='<div class="small">Keine passenden Termine an diesem Tag.</div>';
+  return;
+ }
+
  for(var j=0;j<arr.length;j++){
-  var e=arr[j],line=document.createElement("div");line.className="event-line";
+  var e=arr[j];
+  var line=document.createElement("div");
+  line.className="event-line";
   line.innerHTML='<i class="dot" style="background:'+(colors[e.category]||"#aaa")+'"></i><div class="event-info"><strong>'+safe(e.title)+'</strong><small>'+safe(e.start||"Ganztägig")+(e.end?" – "+safe(e.end):"")+" · "+safe(e.person||"Familie")+'</small>'+(e.location?'<small>'+safe(e.location)+'</small>':"")+(e.description?'<small>'+safe(e.description)+'</small>':"")+'</div>';
-  var edit=document.createElement("button");edit.className="action";edit.innerHTML="✎";
+
+  var edit=document.createElement("button");
+  edit.className="action";
+  edit.innerHTML="✎";
   edit.onclick=(function(id){return function(){editEvent(id)}})(e.id);
-  var del=document.createElement("button");del.className="action danger";del.innerHTML="×";
+
+  var del=document.createElement("button");
+  del.className="action danger";
+  del.innerHTML="×";
   del.onclick=(function(id){return function(){deleteEvent(id)}})(e.id);
-  line.appendChild(edit);line.appendChild(del);box.appendChild(line);
+
+  line.appendChild(edit);
+  line.appendChild(del);
+  box.appendChild(line);
  }
 }
+
 function renderUpcoming(){
- var box=byId("upcomingEvents");box.innerHTML="";var arr=[];
+ var box=byId("upcomingEvents");
+ box.innerHTML="";
+ var arr=[];
  for(var i=0;i<events.length;i++)if(events[i]&&events[i].date>=today())arr.push(events[i]);
  arr.sort(sortEvents);
- if(!arr.length){box.innerHTML='<div class="small">Noch keine kommenden Termine.</div>';return}
+ if(!arr.length){
+  box.innerHTML='<div class="small">Noch keine kommenden Termine.</div>';
+  return;
+ }
  for(var j=0;j<arr.length&&j<4;j++){
-  var e=arr[j],line=document.createElement("div");line.className="event-line";
+  var e=arr[j];
+  var line=document.createElement("div");
+  line.className="event-line";
   line.innerHTML='<i class="dot" style="background:'+(colors[e.category]||"#aaa")+'"></i><div class="event-info"><strong>'+safe(e.title)+'</strong><small>'+niceDate(e.date)+' · '+safe(e.start||"Ganztägig")+'</small><small>'+safe(e.person||"Familie")+'</small></div>';
   box.appendChild(line);
  }
 }
+
 function showEventForm(){
- editingId=null;byId("eventForm").reset();byId("eventDate").value=selectedDate;
- byId("eventStart").value="15:00";byId("eventEnd").value="16:00";
- byId("formTitle").innerHTML="Neuer Termin";byId("eventForm").className="agenda";
+ editingId=null;
+ byId("eventForm").reset();
+ byId("eventDate").value=selectedDate;
+ byId("eventStart").value="15:00";
+ byId("eventEnd").value="16:00";
+ byId("formTitle").innerHTML="Neuer Termin";
+ byId("eventForm").className="agenda";
 }
 function hideEventForm(){byId("eventForm").className="agenda hidden";editingId=null}
+
 function editEvent(id){
- var e=null;for(var i=0;i<events.length;i++)if(events[i].id===id)e=events[i];
- if(!e)return;editingId=id;
- byId("eventName").value=e.title||"";byId("eventDate").value=e.date||selectedDate;
- byId("eventPerson").value=e.person||"Familie";byId("eventStart").value=e.start||"";
- byId("eventEnd").value=e.end||"";byId("eventCategory").value=e.category||"Privat";
- byId("eventLocation").value=e.location||"";byId("eventDescription").value=e.description||"";
- byId("formTitle").innerHTML="Termin bearbeiten";byId("eventForm").className="agenda";
+ var e=null;
+ for(var i=0;i<events.length;i++)if(events[i].id===id)e=events[i];
+ if(!e)return;
+ editingId=id;
+ byId("eventName").value=e.title||"";
+ byId("eventDate").value=e.date||selectedDate;
+ byId("eventPerson").value=e.person||"Familie";
+ byId("eventStart").value=e.start||"";
+ byId("eventEnd").value=e.end||"";
+ byId("eventCategory").value=e.category||"Privat";
+ byId("eventLocation").value=e.location||"";
+ byId("eventDescription").value=e.description||"";
+ byId("formTitle").innerHTML="Termin bearbeiten";
+ byId("eventForm").className="agenda";
 }
+
 function deleteEvent(id){
  if(!confirm("Diesen Termin wirklich löschen?"))return;
- var arr=[];for(var i=0;i<events.length;i++)if(events[i].id!==id)arr.push(events[i]);
+ var arr=[];
+ for(var i=0;i<events.length;i++)if(events[i].id!==id)arr.push(events[i]);
  if(saveData("homeview_events_v3",arr)){events=arr;renderCalendar()}
 }
+
 byId("eventForm").onsubmit=function(e){
  e.preventDefault();
- var title=byId("eventName").value.replace(/^\s+|\s+$/g,""),date=byId("eventDate").value;
- var start=byId("eventStart").value,end=byId("eventEnd").value;
+ var title=byId("eventName").value.replace(/^\s+|\s+$/g,"");
+ var date=byId("eventDate").value;
+ var start=byId("eventStart").value;
+ var end=byId("eventEnd").value;
  if(!title||!date){alert("Bitte Titel und Datum ausfüllen.");return false}
  if(start&&end&&end<start){alert("Die Endzeit darf nicht vor der Beginnzeit liegen.");return false}
- var item={id:editingId||String(new Date().getTime()),title:title,date:date,start:start,end:end,
- person:byId("eventPerson").value,category:byId("eventCategory").value,
- location:byId("eventLocation").value,description:byId("eventDescription").value};
+
+ var item={
+  id:editingId||String(new Date().getTime()),
+  title:title,date:date,start:start,end:end,
+  person:byId("eventPerson").value,
+  category:byId("eventCategory").value,
+  location:byId("eventLocation").value,
+  description:byId("eventDescription").value
+ };
  var arr=[],found=false;
  for(var i=0;i<events.length;i++){
-  if(events[i].id===editingId){arr.push(item);found=true}else arr.push(events[i]);
+  if(events[i].id===editingId){arr.push(item);found=true}
+  else arr.push(events[i]);
  }
  if(!found)arr.push(item);
  if(saveData("homeview_events_v3",arr)){
-  events=arr;selectedDate=date;viewDate=new Date(date+"T12:00:00");hideEventForm();renderCalendar();
+  events=arr;
+  selectedDate=date;
+  viewDate=parseDateKey(date);
+  hideEventForm();
+  renderCalendar();
  }
  return false;
 };
@@ -511,6 +636,7 @@ byId("eventForm").onsubmit=function(e){
 /* EINKAUFSLISTE */
 var shopping=readData("homeview_shopping_v1",[]);
 if(!Array.isArray(shopping))shopping=[];
+
 function normalizeShopping(){
  var arr=[];
  for(var i=0;i<shopping.length;i++){
@@ -520,59 +646,102 @@ function normalizeShopping(){
  }
  shopping=arr;
 }
-normalizeShopping();var shopFilter="Alle";
+normalizeShopping();
+var shopFilter="Alle";
+
 function openShopping(){byId("shoppingModal").className="modal open";renderShopping()}
 function closeShopping(){byId("shoppingModal").className="modal"}
 function saveShopping(){if(saveData("homeview_shopping_v1",shopping))renderShopping()}
+
 function addShoppingItem(){
- var name=byId("shopInput").value.replace(/^\s+|\s+$/g,"");if(!name)return;
+ var name=byId("shopInput").value.replace(/^\s+|\s+$/g,"");
+ if(!name)return;
  shopping.push({id:String(new Date().getTime())+"-"+shopping.length,name:name,quantity:"",category:"Sonstiges",done:false});
- byId("shopInput").value="";saveShopping();
+ byId("shopInput").value="";
+ saveShopping();
 }
 function addShoppingFromModal(){
- var name=byId("shopFullInput").value.replace(/^\s+|\s+$/g,"");if(!name)return;
+ var name=byId("shopFullInput").value.replace(/^\s+|\s+$/g,"");
+ if(!name)return;
  shopping.push({id:String(new Date().getTime())+"-"+shopping.length,name:name,quantity:byId("shopQuantity").value,category:byId("shopCategory").value,done:false});
- byId("shopFullInput").value="";byId("shopQuantity").value="";saveShopping();
+ byId("shopFullInput").value="";
+ byId("shopQuantity").value="";
+ saveShopping();
 }
 byId("shopInput").onkeydown=function(e){e=e||window.event;if(e.keyCode===13)addShoppingItem()};
 byId("shopFullInput").onkeydown=function(e){e=e||window.event;if(e.keyCode===13)addShoppingFromModal()};
-function toggleShopping(id){for(var i=0;i<shopping.length;i++)if(shopping[i].id===id)shopping[i].done=!shopping[i].done;saveShopping()}
-function removeShopping(id){var arr=[];for(var i=0;i<shopping.length;i++)if(shopping[i].id!==id)arr.push(shopping[i]);shopping=arr;saveShopping()}
+
+function toggleShopping(id){
+ for(var i=0;i<shopping.length;i++)if(shopping[i].id===id)shopping[i].done=!shopping[i].done;
+ saveShopping();
+}
+function removeShopping(id){
+ var arr=[];
+ for(var i=0;i<shopping.length;i++)if(shopping[i].id!==id)arr.push(shopping[i]);
+ shopping=arr;saveShopping();
+}
 function setShopFilter(f,button){
- shopFilter=f;var bs=byId("shoppingFilters").getElementsByTagName("button");
+ shopFilter=f;
+ var bs=byId("shoppingFilters").getElementsByTagName("button");
  for(var i=0;i<bs.length;i++)bs[i].className="filter-chip";
- if(button)button.className="filter-chip active";renderShopping();
+ if(button)button.className="filter-chip active";
+ renderShopping();
 }
 function renderShopping(){
- var preview=byId("shoppingPreview");preview.innerHTML="";var open=0,done=0,shown=0;
+ var preview=byId("shoppingPreview");
+ preview.innerHTML="";
+ var open=0,done=0,shown=0;
  for(var i=0;i<shopping.length;i++){if(shopping[i].done)done++;else open++}
  for(var j=0;j<shopping.length&&shown<3;j++){
-  var item=shopping[j];if(item.done)continue;shown++;
-  var row=document.createElement("div");row.className="shop-line";
-  var check=document.createElement("input");check.type="checkbox";check.className="check";check.checked=!!item.done;
+  var item=shopping[j];
+  if(item.done)continue;
+  shown++;
+  var row=document.createElement("div");
+  row.className="shop-line";
+  var check=document.createElement("input");
+  check.type="checkbox";check.className="check";check.checked=!!item.done;
   check.onclick=(function(id){return function(){toggleShopping(id)}})(item.id);
-  var span=document.createElement("span");span.innerHTML=safe(item.name)+(item.quantity?" · "+safe(item.quantity):"");
-  var del=document.createElement("button");del.className="action danger";del.innerHTML="×";
+  var span=document.createElement("span");
+  span.innerHTML=safe(item.name)+(item.quantity?" · "+safe(item.quantity):"");
+  var del=document.createElement("button");
+  del.className="action danger";del.innerHTML="×";
   del.onclick=(function(id){return function(){removeShopping(id)}})(item.id);
   row.appendChild(check);row.appendChild(span);row.appendChild(del);preview.appendChild(row);
  }
  if(!shown)preview.innerHTML='<div class="small">Deine Einkaufsliste ist leer.</div>';
  byId("shoppingCount").innerHTML=open+" offen · "+done+" erledigt";
- var full=byId("shoppingFullList");full.innerHTML="";var count=0;
+
+ var full=byId("shoppingFullList");
+ full.innerHTML="";
+ var count=0;
  for(var k=0;k<shopping.length;k++){
-  var x=shopping[k];if(shopFilter==="Offen"&&x.done)continue;if(shopFilter==="Erledigt"&&!x.done)continue;count++;
-  var r=document.createElement("div");r.className="shop-line"+(x.done?" done":"");
-  var c=document.createElement("input");c.type="checkbox";c.className="check";c.checked=!!x.done;
+  var x=shopping[k];
+  if(shopFilter==="Offen"&&x.done)continue;
+  if(shopFilter==="Erledigt"&&!x.done)continue;
+  count++;
+  var r=document.createElement("div");
+  r.className="shop-line"+(x.done?" done":"");
+  var c=document.createElement("input");
+  c.type="checkbox";c.className="check";c.checked=!!x.done;
   c.onclick=(function(id){return function(){toggleShopping(id)}})(x.id);
-  var info=document.createElement("span");info.innerHTML=safe(x.name)+'<div class="small">'+safe(x.quantity||"")+(x.quantity?" · ":"")+safe(x.category)+'</div>';
-  var d=document.createElement("button");d.className="action danger";d.innerHTML="Löschen";
+  var info=document.createElement("span");
+  info.innerHTML=safe(x.name)+'<div class="small">'+safe(x.quantity||"")+(x.quantity?" · ":"")+safe(x.category)+'</div>';
+  var d=document.createElement("button");
+  d.className="action danger";d.innerHTML="Löschen";
   d.onclick=(function(id){return function(){removeShopping(id)}})(x.id);
   r.appendChild(c);r.appendChild(info);r.appendChild(d);full.appendChild(r);
  }
  if(!count)full.innerHTML='<div class="small">Keine Artikel in dieser Ansicht.</div>';
 }
-function clearCompletedShopping(){var arr=[];for(var i=0;i<shopping.length;i++)if(!shopping[i].done)arr.push(shopping[i]);shopping=arr;saveShopping()}
-function clearShopping(){if(!confirm("Die gesamte Einkaufsliste leeren?"))return;shopping=[];saveShopping()}
+function clearCompletedShopping(){
+ var arr=[];
+ for(var i=0;i<shopping.length;i++)if(!shopping[i].done)arr.push(shopping[i]);
+ shopping=arr;saveShopping();
+}
+function clearShopping(){
+ if(!confirm("Die gesamte Einkaufsliste leeren?"))return;
+ shopping=[];saveShopping();
+}
 
 /* AUFGABEN */
 var tasks=readData("homeview_tasks_v1",[]);
@@ -589,24 +758,39 @@ function normalizeTasks(){
 normalizeTasks();
 function saveTasks(){if(saveData("homeview_tasks_v1",tasks))renderTasks()}
 function addTask(){
- var name=byId("taskInput").value.replace(/^\s+|\s+$/g,"");if(!name)return;
+ var name=byId("taskInput").value.replace(/^\s+|\s+$/g,"");
+ if(!name)return;
  tasks.push({id:String(new Date().getTime())+"-"+tasks.length,text:name,done:false});
- byId("taskInput").value="";saveTasks();
+ byId("taskInput").value="";
+ saveTasks();
 }
 byId("taskInput").onkeydown=function(e){e=e||window.event;if(e.keyCode===13)addTask()};
+
 function renderTasks(){
  var box=byId("taskList");box.innerHTML="";
  if(!tasks.length){box.innerHTML='<div class="small">Noch keine Aufgaben.</div>';return}
  for(var i=0;i<tasks.length&&i<6;i++){
-  var t=tasks[i],row=document.createElement("div");row.className="task-line"+(t.done?" done":"");
-  var c=document.createElement("input");c.type="checkbox";c.className="check";c.checked=!!t.done;
-  c.onclick=(function(id){return function(){for(var j=0;j<tasks.length;j++)if(tasks[j].id===id)tasks[j].done=!tasks[j].done;saveTasks()}})(t.id);
+  var t=tasks[i];
+  var row=document.createElement("div");
+  row.className="task-line"+(t.done?" done":"");
+  var c=document.createElement("input");
+  c.type="checkbox";c.className="check";c.checked=!!t.done;
+  c.onclick=(function(id){return function(){
+   for(var j=0;j<tasks.length;j++)if(tasks[j].id===id)tasks[j].done=!tasks[j].done;
+   saveTasks();
+  }})(t.id);
   var span=document.createElement("span");span.innerHTML=safe(t.text);
   var del=document.createElement("button");del.className="action danger";del.innerHTML="×";
-  del.onclick=(function(id){return function(){var a=[];for(var j=0;j<tasks.length;j++)if(tasks[j].id!==id)a.push(tasks[j]);tasks=a;saveTasks()}})(t.id);
+  del.onclick=(function(id){return function(){
+   var a=[];for(var j=0;j<tasks.length;j++)if(tasks[j].id!==id)a.push(tasks[j]);
+   tasks=a;saveTasks();
+  }})(t.id);
   row.appendChild(c);row.appendChild(span);row.appendChild(del);box.appendChild(row);
  }
- if(tasks.length>6){var more=document.createElement("div");more.className="small";more.innerHTML="+"+(tasks.length-6)+" weitere Aufgaben";box.appendChild(more)}
+ if(tasks.length>6){
+  var more=document.createElement("div");more.className="small";
+  more.innerHTML="+"+(tasks.length-6)+" weitere Aufgaben";box.appendChild(more);
+ }
 }
 
 /* NOTIZEN */
@@ -622,9 +806,10 @@ function saveNotes(){
 }
 byId("notes").oninput=saveNotes;
 
-/* NETZWERK-ABFRAGEN */
+/* NETZWERK */
 function request(url,callback){
- var x=new XMLHttpRequest(),finished=false;
+ var x=new XMLHttpRequest();
+ var finished=false;
  function finish(err,text){if(finished)return;finished=true;callback(err,text)}
  x.onreadystatechange=function(){
   if(x.readyState===4){
@@ -632,166 +817,139 @@ function request(url,callback){
    else finish("HTTP-Fehler "+x.status,null);
   }
  };
- x.onerror=function(){finish("Verbindung fehlgeschlagen",null)};
+ x.onerror=function(){finish("Netzwerkfehler",null)};
  x.ontimeout=function(){finish("Zeitüberschreitung",null)};
- try{x.open("GET",url,true);x.timeout=15000;x.send()}
+ try{x.open("GET",url,true);x.timeout=12000;x.send()}
  catch(e){finish("Anfrage fehlgeschlagen",null)}
 }
 
-/* WETTER – OPEN-METEO MIT AUSWEICHQUELLE */
-function weatherLabel(code){
- var labels={
-  0:["☀️","Klarer Himmel"],1:["🌤️","Überwiegend klar"],2:["⛅","Teilweise bewölkt"],3:["☁️","Bewölkt"],
-  45:["🌫️","Nebel"],48:["🌫️","Nebel"],
-  51:["🌦️","Leichter Nieselregen"],53:["🌦️","Nieselregen"],55:["🌧️","Starker Nieselregen"],
-  56:["🌧️","Gefrierender Nieselregen"],57:["🌧️","Gefrierender Nieselregen"],
-  61:["🌧️","Leichter Regen"],63:["🌧️","Regen"],65:["🌧️","Starker Regen"],
-  66:["🌧️","Gefrierender Regen"],67:["🌧️","Starker gefrierender Regen"],
-  71:["🌨️","Leichter Schneefall"],73:["🌨️","Schneefall"],75:["❄️","Starker Schneefall"],77:["❄️","Schneegriesel"],
-  80:["🌦️","Regenschauer"],81:["🌧️","Regenschauer"],82:["⛈️","Starke Regenschauer"],
-  85:["🌨️","Schneeschauer"],86:["❄️","Starke Schneeschauer"],
-  95:["⛈️","Gewitter"],96:["⛈️","Gewitter mit Hagel"],99:["⛈️","Starkes Gewitter"]
- };
- return labels[code]||["🌡️","Wetter aktuell"];
-}
-function showWeather(temp,feels,wind,code,source){
- var a=weatherLabel(code);
- byId("temperature").innerHTML=Math.round(temp)+"°";
- byId("weatherIcon").innerHTML=a[0];
- byId("weatherText").innerHTML=a[1];
- byId("feels").innerHTML="Gefühlt: "+Math.round(feels)+"°";
- byId("wind").innerHTML="Wind: "+Math.round(wind)+" km/h";
- byId("weatherUpdate").innerHTML="Aktualisiert: "+new Date().toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"})+" · "+source;
-}
+/* WETTER */
 function loadWeather(){
- byId("weatherText").innerHTML="Wetter wird geladen ...";
- var url="https://api.open-meteo.com/v1/forecast?latitude=48.25&longitude=16.33&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&timezone=Europe%2FVienna";
- request(url,function(err,text){
-  if(!err){
-   try{
-    var data=JSON.parse(text),w=data.current;
-    if(w&&typeof w.temperature_2m==="number"){
-     showWeather(w.temperature_2m,w.apparent_temperature,w.wind_speed_10m,w.weather_code,"Open-Meteo");
-     return;
-    }
-   }catch(e){}
-  }
-  loadWeatherBackup();
- });
-}
-function loadWeatherBackup(){
- request("https://wttr.in/Vienna?format=j1",function(err,text){
-  if(!err){
-   try{
-    var d=JSON.parse(text),c=d.current_condition[0];
-    var temp=parseFloat(c.temp_C),feels=parseFloat(c.FeelsLikeC),wind=parseFloat(c.windspeedKmph);
-    var desc=(c.weatherDesc&&c.weatherDesc[0])?c.weatherDesc[0].value:"Aktuelles Wetter";
-    byId("temperature").innerHTML=Math.round(temp)+"°";
-    byId("weatherIcon").innerHTML="🌤️";
-    byId("weatherText").innerHTML=safe(desc);
-    byId("feels").innerHTML="Gefühlt: "+Math.round(feels)+"°";
-    byId("wind").innerHTML="Wind: "+Math.round(wind)+" km/h";
-    byId("weatherUpdate").innerHTML="Aktualisiert: "+new Date().toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"})+" · Wetterdienst";
-    return;
-   }catch(e){}
-  }
-  byId("weatherText").innerHTML="Wetterdaten derzeit nicht erreichbar";
-  byId("weatherUpdate").innerHTML="Bitte Internetverbindung prüfen oder später erneut versuchen.";
- }
-}
-loadWeather();setInterval(loadWeather,900000);
-
-/* NBA – NUR ABGESCHLOSSENE SPIELE */
-function nbaDate(d){
- return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
-}
-function nbaYesterday(d){
- var x=new Date(d.getTime());x.setDate(x.getDate()-1);return x;
-}
-function getCompletedGames(events){
- var out=[];
- for(var i=0;i<events.length;i++){
-  var ev=events[i],c=ev.competitions&&ev.competitions[0];
-  if(!c||!c.status||!c.status.type||!c.status.type.completed)continue;
-  var teams=c.competitors||[];
-  if(teams.length<2)continue;
-  var a=teams[0],b=teams[1];
-  if(!a.team||!b.team)continue;
-  out.push({away:a,home:b,date:ev.date||"",status:c.status.type.shortDetail||"Beendet"});
- }
- return out;
-}
-function fetchNBADate(date,callback){
- var url="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates="+nbaDate(date)+"&limit=100";
- request(url,function(err,text){
-  if(err){callback(err,null);return}
-  try{
-   var data=JSON.parse(text);
-   callback(null,getCompletedGames(data.events||[]));
-  }catch(e){callback("NBA-Daten konnten nicht gelesen werden.",null)}
- });
-}
-function showNBAGames(games,dateLabel){
- var box=byId("nbaScores");box.innerHTML="";
- if(!games.length){
-  box.innerHTML='<div class="small">Keine abgeschlossenen Spiele gefunden.</div>';return;
- }
- var heading=document.createElement("div");heading.className="small";
- heading.style.marginBottom="8px";heading.innerHTML="Abgeschlossene Spiele · "+dateLabel;
- box.appendChild(heading);
- for(var i=0;i<games.length&&i<8;i++){
-  var g=games[i],line=document.createElement("div");line.className="event-line";
-  var awayScore=g.away.score===undefined?"–":g.away.score;
-  var homeScore=g.home.score===undefined?"–":g.home.score;
-  var awayName=g.away.team.abbreviation||g.away.team.displayName||"Team";
-  var homeName=g.home.team.abbreviation||g.home.team.displayName||"Team";
-  line.innerHTML='<div class="event-info"><strong>'+safe(awayName)+' '+safe(awayScore)+' : '+safe(homeScore)+' '+safe(homeName)+'</strong><small>'+safe(g.status)+'</small></div>';
-  box.appendChild(line);
- }
-}
-function loadNBA(){
- byId("nbaScores").innerHTML='<div class="small">Suche die letzten fertigen NBA-Spiele ...</div>';
- var now=new Date(),dates=[new Date(now.getTime()),nbaYesterday(now)];
- var found=false,failed=0;
- function tryDate(index){
-  if(index>=dates.length){
-   if(!found){
-    byId("nbaScores").innerHTML='<div class="small">Keine fertigen NBA-Ergebnisse gefunden. Es werden bewusst keine 0:0-Vorschauen angezeigt.</div><div class="small" style="margin-top:8px"><a style="color:#a6d9b2" href="https://www.espn.com/nba/scoreboard" target="_blank">NBA-Spielstände bei ESPN öffnen ↗</a></div>';
-   }
+ request("https://api.open-meteo.com/v1/forecast?latitude=48.25&longitude=16.33&current_weather=true",function(err,text){
+  if(err){
+   byId("weatherText").innerHTML="Wetter gerade nicht erreichbar";
+   byId("weatherUpdate").innerHTML="Bitte später erneut versuchen.";
    return;
   }
-  fetchNBADate(dates[index],function(err,games){
-   if(!err&&games&&games.length){
-    found=true;
-    showNBAGames(games,niceDate(dateKey(dates[index]),{weekday:"short",day:"numeric",month:"short"}));
+  try{
+   var data=JSON.parse(text);
+   var w=data.current_weather;
+   if(!w)throw new Error("Keine Wetterdaten");
+   byId("temperature").innerHTML=Math.round(w.temperature)+"°";
+   byId("wind").innerHTML="Wind: "+Math.round(w.windspeed)+" km/h";
+   var labels={
+    0:["☀️","Klar"],1:["🌤️","Überwiegend klar"],2:["⛅","Teilweise bewölkt"],
+    3:["☁️","Bewölkt"],45:["🌫️","Nebel"],48:["🌫️","Nebel"],
+    51:["🌦️","Leichter Nieselregen"],53:["🌦️","Nieselregen"],55:["🌧️","Starker Nieselregen"],
+    61:["🌧️","Leichter Regen"],63:["🌧️","Regen"],65:["🌧️","Starker Regen"],
+    71:["🌨️","Leichter Schneefall"],73:["🌨️","Schneefall"],75:["❄️","Starker Schneefall"],
+    80:["🌦️","Regenschauer"],81:["🌧️","Regenschauer"],82:["⛈️","Starke Regenschauer"],95:["⛈️","Gewitter"]
+   };
+   var a=labels[w.weathercode]||["🌡️","Wetter aktuell"];
+   byId("weatherIcon").innerHTML=a[0];
+   byId("weatherText").innerHTML=a[1];
+   byId("feels").innerHTML="Gefühlt: --°";
+   byId("weatherUpdate").innerHTML="Aktualisiert: "+new Date().toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){byId("weatherText").innerHTML="Wetterdaten nicht lesbar"}
+ });
+}
+
+/* NBA – NUR ABGESCHLOSSENE SPIELE */
+function nbaDateString(d){
+ return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+}
+
+function loadNBA(){
+ byId("nbaScores").innerHTML='<div class="small">Suche abgeschlossene NBA-Spiele ...</div>';
+
+ var todayDate=new Date();
+ var attempts=0;
+
+ function searchBack(){
+  if(attempts>=7){
+   byId("nbaScores").innerHTML='<div class="small">Keine abgeschlossenen NBA-Spiele in den letzten sieben Tagen gefunden.</div>';
+   return;
+  }
+
+  var d=new Date(todayDate.getTime());
+  d.setDate(d.getDate()-attempts);
+  var date=nbaDateString(d);
+  attempts++;
+
+  request("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates="+date,function(err,text){
+   if(err){
+    byId("nbaScores").innerHTML='<div class="small">NBA-Daten gerade nicht erreichbar.</div>';
     return;
    }
-   failed++;
-   tryDate(index+1);
+
+   try{
+    var data=JSON.parse(text);
+    var games=data.events||[];
+    var completed=[];
+
+    for(var i=0;i<games.length;i++){
+     var game=games[i];
+     var competition=game.competitions&&game.competitions[0];
+     if(!competition)continue;
+     var status=competition.status||game.status;
+     if(!status||!status.type||status.type.completed!==true)continue;
+
+     var teams=competition.competitors||[];
+     if(teams.length<2)continue;
+     var away=null,home=null;
+
+     for(var j=0;j<teams.length;j++){
+      if(teams[j].homeAway==="home")home=teams[j];
+      else if(teams[j].homeAway==="away")away=teams[j];
+     }
+     if(!home||!away||!home.team||!away.team)continue;
+
+     completed.push({away:away,home:home});
+    }
+
+    if(completed.length===0){
+     searchBack();
+     return;
+    }
+
+    var html="";
+    for(var k=0;k<completed.length&&k<6;k++){
+     var g=completed[k];
+     html+='<div class="event-line"><div class="event-info">';
+     html+='<strong>'+safe(g.away.team.abbreviation)+' '+safe(g.away.score)+' : '+safe(g.home.score)+' '+safe(g.home.team.abbreviation)+'</strong>';
+     html+='<small>Endstand · '+safe(g.away.team.displayName)+' gegen '+safe(g.home.team.displayName)+'</small>';
+     html+='</div></div>';
+    }
+    byId("nbaScores").innerHTML=html;
+   }catch(e){
+    byId("nbaScores").innerHTML='<div class="small">NBA-Ergebnisse konnten nicht gelesen werden.</div>';
+   }
   });
  }
- tryDate(0);
+ searchBack();
 }
-loadNBA();setInterval(loadNBA,300000);
 
 /* NACHRICHTEN */
 function loadNews(){
  byId("newsList").innerHTML='<div class="small">Lade Schlagzeilen ...</div>';
- var feed="https://rss.orf.at/news.xml";
- request("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed),function(err,text){
-  if(!err){
-   try{
-    var items=JSON.parse(text).items||[],html="";
-    for(var i=0;i<items.length&&i<4;i++){
-     html+='<div class="news-line"><div class="news-info"><a style="color:white;text-decoration:none" target="_blank" href="'+safe(items[i].link)+'">'+safe(items[i].title)+'</a><small>ORF · Aktuelle Nachrichten</small></div></div>';
-    }
-    if(html){byId("newsList").innerHTML=html;return}
-   }catch(e){}
+ request("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://rss.orf.at/news.xml"),function(err,text){
+  if(err){
+   byId("newsList").innerHTML='<div class="small">Nachrichten nicht erreichbar. <a style="color:#a6d9b2" href="https://orf.at" target="_blank">ORF.at öffnen</a></div>';
+   return;
   }
-  byId("newsList").innerHTML='<div class="small">Nachrichten gerade nicht abrufbar.</div><div class="small" style="margin-top:8px"><a style="color:#a6d9b2" href="https://orf.at" target="_blank">ORF.at öffnen ↗</a></div>';
+  try{
+   var items=JSON.parse(text).items||[];
+   if(!items.length)throw new Error("Keine Nachrichten");
+   var html="";
+   for(var i=0;i<items.length&&i<4;i++){
+    html+='<div class="news-line"><div class="news-info"><a style="color:white;text-decoration:none" target="_blank" href="'+safe(items[i].link)+'">'+safe(items[i].title)+'</a><small>ORF</small></div></div>';
+   }
+   byId("newsList").innerHTML=html;
+  }catch(e){
+   byId("newsList").innerHTML='<div class="small">Nachrichten gerade nicht erreichbar. <a style="color:#a6d9b2" href="https://orf.at" target="_blank">ORF.at öffnen</a></div>';
+  }
  });
 }
-loadNews();setInterval(loadNews,900000);
 
 /* ZITATE */
 var quotes=[
@@ -801,18 +959,16 @@ var quotes=[
  ["Der beste Weg, die Zukunft vorauszusagen, ist, sie zu gestalten.","Peter Drucker"],
  ["Träume groß und wage den ersten Schritt.","Unbekannt"],
  ["Gib niemals auf. Große Dinge brauchen Zeit.","Unbekannt"],
- ["Wer kämpft, kann verlieren. Wer nicht kämpft, hat schon verloren.","Bertolt Brecht"],
- ["Der Anfang ist die Hälfte des Ganzen.","Aristoteles"],
- ["Auch der längste Weg beginnt mit dem ersten Schritt.","Laotse"]
+ ["Wer kämpft, kann verlieren. Wer nicht kämpft, hat schon verloren.","Bertolt Brecht"]
 ];
 var lastQuote=-1;
 function newQuote(){
  var n=Math.floor(Math.random()*quotes.length);
  if(n===lastQuote)n=(n+1)%quotes.length;
- lastQuote=n;byId("quoteText").innerHTML="„"+quotes[n][0]+"“";
+ lastQuote=n;
+ byId("quoteText").innerHTML="„"+quotes[n][0]+"“";
  byId("quoteAuthor").innerHTML="— "+quotes[n][1];
 }
-newQuote();
 
 /* TASCHENRECHNER */
 var calc="";
@@ -831,14 +987,32 @@ function calcResult(){
  showCalc();
 }
 
-/* MODALFENSTER UND START */
+/* MODALFENSTER */
 byId("calendarModal").onclick=function(e){if(e.target===byId("calendarModal"))closeCalendar()};
 byId("shoppingModal").onclick=function(e){if(e.target===byId("shoppingModal"))closeShopping()};
 document.onkeydown=function(e){
  e=e||window.event;
  if(e.keyCode===27){closeCalendar();closeShopping()}
 };
-renderCalendar();renderShopping();renderTasks();showCalc();
+
+/* START */
+function startHomeview(){
+ updateClock();
+ renderCalendar();
+ renderShopping();
+ renderTasks();
+ showCalc();
+ newQuote();
+ loadWeather();
+ loadNBA();
+ loadNews();
+}
+startHomeview();
+
+setInterval(updateClock,1000);
+setInterval(loadWeather,900000);
+setInterval(loadNBA,300000);
+setInterval(loadNews,900000);
 </script>
 </body>
 </html>
