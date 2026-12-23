@@ -1,886 +1,699 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#10141e">
+<meta name="theme-color" content="#07111f">
 <title>Homeview Frost</title>
-
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;min-height:100%;background:#10141e;color:#f5f7fb;font-family:Arial,Helvetica,sans-serif}
-body{-webkit-text-size-adjust:100%;padding-bottom:35px}
-button,input,textarea,select{font-family:Arial,Helvetica,sans-serif}
-button{cursor:pointer}
-.top{padding:22px 18px 12px;text-align:center}
-.logo{font-size:30px;font-weight:bold;letter-spacing:-1px}
-.logo .home{color:#65aaff}
-.logo .view{color:#71d99a}
-.logo .frost{color:#65dce0}
-.subtitle{color:#8994a9;font-size:11px;letter-spacing:3px;margin-top:5px}
-.nav{display:block;text-align:center;padding:8px 8px 14px}
-.nav button{display:inline-block;border:0;border-radius:20px;padding:11px 17px;margin:3px;background:#202839;color:#dce4f2;font-size:13px}
-.nav button.active{background:#315c91;color:white}
-.nav button.family{background:#512d38}
-.nav button.family.active{background:#a34558}
-.page{display:none;max-width:1000px;margin:0 auto;padding:0 12px}
-.page.active{display:block}
-.welcome{text-align:center;padding:10px 5px 20px}
-.greeting{font-size:23px;font-weight:bold}
-.date-line{color:#929eb1;font-size:13px;margin-top:7px}
-.grid{font-size:0;margin:-6px}
-.widget{display:inline-block;vertical-align:top;width:calc(50% - 12px);margin:6px;background:#1a2231;border:1px solid #293448;border-radius:17px;padding:15px;font-size:14px;min-height:125px;overflow:hidden}
-.widget h3{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:#a8b8ce;margin:0 0 13px}
-.big-time{font-size:32px;font-weight:bold;letter-spacing:1px}
-.small-muted{color:#8794a9;font-size:12px}
-.weather-temp{font-size:30px;font-weight:bold}
-.weather-icon{font-size:26px;margin-right:6px}
-.widget button,.action{border:0;border-radius:10px;background:#30415c;color:#fff;padding:9px 12px;font-size:12px;margin-top:9px}
-.quote{font-size:15px;line-height:1.5;color:#e3eaf5}
-.quote-author{font-size:11px;color:#8998ad;margin-top:9px}
-.news-item{display:block;color:#e8edf6;text-decoration:none;padding:9px 0;border-bottom:1px solid #2a3445;font-size:13px;line-height:1.35}
-.news-item:last-child{border:0}
-.result{padding:8px 0;border-bottom:1px solid #2a3445;font-size:12px;line-height:1.4}
-.result:last-child{border:0}
-.result strong{color:#fff}
-.status{color:#91a0b6;font-size:11px;margin-top:8px;line-height:1.4}
-.section-title{font-size:22px;margin:12px 0 16px}
-.panel{background:#1a2231;border:1px solid #293448;border-radius:17px;padding:15px;margin-bottom:13px}
-.panel h3{font-size:14px;margin:0 0 12px;color:#c6d3e6}
-.field{width:100%;background:#111927;border:1px solid #344258;border-radius:9px;color:white;padding:11px;margin:5px 0;font-size:14px}
-.field[readonly]{cursor:pointer}
-textarea.field{resize:vertical;min-height:100px}
-select.field{height:40px}
-.action.red{background:#713c4b}
-.action.green{background:#286447}
-.action.orange{background:#80552b}
-.action.purple{background:#604a87}
-.action.blue{background:#315c91}
-.calendar-head{display:block;text-align:center;margin-bottom:12px}
-.calendar-head button{background:#2b3b55;color:white;border:0;border-radius:9px;padding:9px 13px}
-.calendar-head strong{display:inline-block;min-width:145px;font-size:16px}
-.calendar-grid{font-size:0;text-align:center}
-.cal-cell{display:inline-block;vertical-align:top;width:14.285%;min-height:54px;padding:5px 1px;border:1px solid #263246;font-size:12px;color:#e9eef7;background:#182131}
-.cal-cell.head{min-height:30px;background:#27364c;color:#aebdd0;font-weight:bold}
-.cal-cell.empty{background:#141c29}
-.cal-cell.selected{background:#315c91;border-color:#76aef0}
-.cal-cell.today{border:2px solid #70b6ff}
-.cal-cell .dots{display:block;font-size:9px;letter-spacing:1px;margin-top:4px}
-.event-line{padding:9px 0;border-bottom:1px solid #2a3445;font-size:13px;line-height:1.45}
-.event-line:last-child{border:0}
-.event-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
-.holiday{color:#c7a6ff}
-.list-row{padding:10px 0;border-bottom:1px solid #2a3445;font-size:13px}
-.list-row:last-child{border:0}
-.list-row button{float:right;margin:0 0 0 5px;padding:5px 8px}
-.done{text-decoration:line-through;color:#75839a}
-.keyboard{display:none;position:fixed;left:0;right:0;bottom:0;background:#202a3a;padding:8px;z-index:1000;border-top:1px solid #52627a}
-.keyboard.show{display:block}
-.keyrow{text-align:center;white-space:nowrap}
-.key{display:inline-block;background:#39475d;color:white;border:0;border-radius:6px;margin:2px 1px;padding:12px 0;width:8.5%;font-size:14px}
-.key.wide{width:17%}
-.key.space{width:45%}
-.key.special{background:#536b8e}
-.overlay{display:none;position:fixed;z-index:2000;left:0;top:0;right:0;bottom:0;background:#101827;text-align:center;padding:35px 20px;overflow:auto}
-.overlay.show{display:block}
-.special-content{max-width:600px;margin:12vh auto 0}
-.special-emoji{font-size:55px}
-.special-title{font-size:34px;font-weight:bold;margin:20px 0}
-.special-text{font-size:17px;line-height:1.6;color:#c9d5e7}
-.special-close{margin-top:30px;background:#315c91;border:0;border-radius:20px;color:white;padding:14px 22px;font-size:14px}
-.calculator-display{background:#111927;border:1px solid #344258;border-radius:12px;padding:15px;text-align:right;font-size:27px;min-height:60px;word-wrap:break-word}
-.calc-grid{font-size:0;margin:5px -3px}
-.calc-key{display:inline-block;width:25%;padding:5px}
-.calc-key button{width:100%;padding:15px 2px;background:#2c3b53;color:white;border:0;border-radius:9px;font-size:17px}
-.footer{text-align:center;color:#59677c;font-size:10px;padding:25px 10px}
-@media(max-width:360px){
- .widget{padding:11px}
- .big-time{font-size:25px}
- .logo{font-size:27px}
- .nav button{padding:10px 12px}
- .cal-cell{min-height:47px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#050b18}
+body{margin:0;color:#f8fafc;font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;background:#050b18;background-image:radial-gradient(900px 500px at 15% -10%,rgba(37,99,235,.35),transparent 65%),radial-gradient(800px 500px at 95% 0%,rgba(13,148,136,.24),transparent 60%);background-attachment:fixed}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 14px 150px}
+.top{text-align:center;padding:22px 4px 24px}
+.logo{font-size:43px;font-weight:800;letter-spacing:-1.8px}
+.b{color:#60a5fa}.g{color:#4ade80}.t{color:#2dd4bf}
+.sub{color:#a8b7cc;font-size:13px;margin-top:8px;letter-spacing:.3px}
+.grid{font-size:0;text-align:left}
+.card{display:inline-block;vertical-align:top;width:calc(50% - 12px);margin:6px;padding:19px;font-size:14px;background:rgba(18,30,51,.76);border:1px solid rgba(255,255,255,.13);border-radius:23px;box-shadow:0 12px 35px rgba(0,0,0,.24);overflow:hidden}
+.card.full{width:calc(100% - 12px)}
+.card h3{margin:0 0 15px;font-size:16px;font-weight:750;letter-spacing:.1px;color:#f8fafc}
+.card h4{font-size:14px;margin:18px 0 10px}
+.small{font-size:12px;color:#aab8ca;line-height:1.55}
+.muted{color:#9eafc5}
+.row{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.09);line-height:1.5}
+.row:last-child{border-bottom:0}
+button{border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:11px 15px;font-weight:700;cursor:pointer;color:white;background:linear-gradient(135deg,#2563eb,#1d4ed8);font-size:13px;margin:4px 3px 4px 0}
+button:active{opacity:.75}
+button.green{background:linear-gradient(135deg,#16a34a,#15803d)}
+button.teal{background:linear-gradient(135deg,#0d9488,#0f766e)}
+button.orange{background:linear-gradient(135deg,#ea580c,#c2410c)}
+button.gray{background:rgba(255,255,255,.10)}
+button.sm{padding:7px 10px;font-size:11px;border-radius:9px}
+input,select,textarea{display:block;width:100%;padding:12px 13px;border-radius:13px;border:1px solid rgba(255,255,255,.14);background:rgba(3,9,20,.65);color:#fff;font-size:14px;font-family:inherit;margin:7px 0;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#2dd4bf}
+select option{background:#101b2c;color:white}
+textarea{resize:vertical}
+input[type=checkbox]{display:inline-block;width:auto;transform:scale(1.15);margin-right:8px}
+.pill{display:inline-block;padding:5px 10px;border-radius:99px;font-size:10px;font-weight:700;background:rgba(255,255,255,.10);color:#cbd5e1}
+.win{color:#4ade80;font-weight:800}
+.link{color:#bfdbfe;text-decoration:none}
+.link:active{opacity:.6}
+.hero{text-align:center;padding:22px 10px}
+#greet{font-size:21px;font-weight:700;color:#e2e8f0}
+#clock{font-size:54px;font-weight:800;letter-spacing:-2px;margin:8px 0}
+#dateline{font-size:13px;color:#aab8ca}
+.weather-temp{font-size:38px;font-weight:800;letter-spacing:-1px;margin:4px 0}
+.weather-details{line-height:1.9;margin-top:10px}
+
+/* KOMPAKTER KALENDER */
+.cal-controls{text-align:center;margin:0 0 7px}
+#calTitle{display:inline-block;min-width:110px;font-size:15px;font-weight:800}
+.cal{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.cal th{color:#aab8ca;font-size:10px;font-weight:700;padding:3px 1px}
+.cal td{width:14.28%;height:39px;text-align:center;vertical-align:top;padding:3px 1px 2px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.045);border-radius:7px;font-size:11px;cursor:pointer}
+.cal td:active{background:rgba(37,99,235,.5)}
+.cal td.today{background:rgba(37,99,235,.35);border-color:#60a5fa}
+.cal td.selected{border:2px solid #2dd4bf}
+.dot{display:block;font-size:8px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.cal-more{font-size:8px;color:#aab8ca;display:block;margin-top:1px}
+#dayEvents{margin-top:7px}
+#dayEvents h4{margin:10px 0 5px}
+#dayEvents .row{padding:6px 0}
+.card.full:has(#calBody){padding:15px}
+.card.full:has(#calBody) h3{margin-bottom:8px}
+.card.full:has(#calBody) .small{line-height:1.35}
+
+.calc button{width:23%;margin:1%;font-size:17px;padding:14px 0}
+#calcOut{font-size:27px;text-align:right;padding:13px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);border-radius:14px;margin-bottom:9px;min-height:52px;overflow:hidden}
+.calc{font-size:0}
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(2,6,23,.98);z-index:10000;display:none;text-align:center;padding:65px 20px}
+.overlay h1{font-size:36px}
+.overlay p{line-height:1.6}
+.kb{position:fixed;left:0;right:0;bottom:0;background:rgba(7,14,29,.98);border-top:1px solid rgba(255,255,255,.18);padding:7px 5px 10px;display:none;z-index:9999;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.kbrow{text-align:center;margin:3px 0;white-space:nowrap}
+.kkey{display:inline-block;min-width:27px;padding:11px 4px;margin:2px 1px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.06);border-radius:8px;text-align:center;font-size:14px;cursor:pointer;color:#fff}
+.kkey.wide{min-width:54px}.kkey.space{min-width:130px}
+.footer{text-align:center;color:#718096;font-size:11px;margin-top:25px}
+@media(max-width:700px){
+ .wrap{padding:10px 9px 150px}
+ .logo{font-size:35px}
+ .card{width:calc(100% - 10px);margin:5px;padding:16px;border-radius:20px}
+ .card.full{width:calc(100% - 10px)}
+ #clock{font-size:46px}
+ .cal td{height:34px;font-size:10px;padding:2px 1px}
+ .cal th{font-size:9px;padding:2px 0}
+ .dot,.cal-more{font-size:7px}
+ .kkey{min-width:24px;padding:10px 2px}
+ .kkey.space{min-width:95px}
 }
 </style>
 </head>
-
 <body>
-
+<div class="wrap">
 <div class="top">
-  <div class="logo"><span class="home">Home</span><span class="view">view</span> <span class="frost">Frost</span></div>
-  <div class="subtitle">YOUR FAMILY DASHBOARD</div>
+<div class="logo"><span class="b">Home</span><span class="g">view</span> <span class="t">Frost</span></div>
+<div class="sub">Familien-Dashboard · Wien-Döbling</div>
 </div>
 
-<div class="nav">
-  <button id="navHome" class="active" onclick="showPage('home')">Home</button>
-  <button id="navFamily" class="family" onclick="showPage('family')">Family</button>
+<div class="grid">
+<div class="card full hero">
+<div id="greet">Guten Tag!</div>
+<div id="clock">--:--:--</div>
+<div id="dateline">-</div>
 </div>
 
-<div id="home" class="page active">
-  <div class="welcome">
-    <div class="greeting" id="greeting">Guten Tag!</div>
-    <div class="date-line" id="dateLine"></div>
-  </div>
-
-  <div class="grid">
-
-    <div class="widget">
-      <h3>Uhrzeit</h3>
-      <div class="big-time" id="clock">--:--:--</div>
-      <div class="small-muted" id="clockDate"></div>
-    </div>
-
-    <div class="widget">
-      <h3>Wetter · Wien-Döbling</h3>
-      <div id="weather">
-        <div class="weather-temp">--°</div>
-        <div class="status">Wetter wird geladen …</div>
-      </div>
-      <button onclick="loadWeather()">Aktualisieren</button>
-    </div>
-
-    <div class="widget">
-      <h3>NBA · Ergebnisse</h3>
-      <div id="nba">
-        <div class="status">Ergebnisse werden geladen …</div>
-      </div>
-      <button onclick="loadNBA()">Ergebnisse aktualisieren</button>
-    </div>
-
-    <div class="widget">
-      <h3>Zitat des Tages</h3>
-      <div class="quote" id="quoteText"></div>
-      <div class="quote-author" id="quoteAuthor"></div>
-    </div>
-
-    <div class="widget" style="width:calc(100% - 12px)">
-      <h3>ORF · Schlagzeilen</h3>
-      <div id="orf">
-        <div class="status">Nachrichten werden geladen …</div>
-      </div>
-      <div class="status">Maximal fünf aktuelle Schlagzeilen</div>
-    </div>
-
-    <div id="specialWidgetHost"></div>
-
-  </div>
+<div class="card">
+<h3>☁️ Wetter · Wien-Döbling</h3>
+<div id="weather">Wetter wird geladen …</div>
+<button class="teal" onclick="loadWeather()">Aktualisieren</button>
+<div class="small">Quelle: Open-Meteo · Aktualisierung alle 5 Minuten</div>
 </div>
 
-<div id="family" class="page">
-  <div class="section-title">Family</div>
-
-  <div class="panel">
-    <h3>Gemeinsamer Kalender</h3>
-    <div class="calendar-head">
-      <button onclick="changeMonth(-1)">‹</button>
-      <strong id="monthLabel"></strong>
-      <button onclick="changeMonth(1)">›</button>
-    </div>
-    <div id="calendarGrid" class="calendar-grid"></div>
-    <div class="small-muted" style="margin-top:10px">Wähle einen Tag aus, um Termine anzuzeigen.</div>
-  </div>
-
-  <div class="panel">
-    <h3 id="selectedDateTitle">Termine</h3>
-    <div id="dayEvents"></div>
-    <button class="action blue" onclick="openEventForm()">+ Termin hinzufügen</button>
-  </div>
-
-  <div class="panel" id="eventForm" style="display:none">
-    <h3 id="eventFormTitle">Neuer Termin</h3>
-    <input id="eventTitle" class="field" placeholder="Titel" readonly onclick="openKeyboard('eventTitle')">
-    <input id="eventDate" class="field" type="date">
-    <input id="eventTime" class="field" type="time">
-    <input id="eventLocation" class="field" placeholder="Ort (optional)" readonly onclick="openKeyboard('eventLocation')">
-    <select id="eventCategory" class="field">
-      <option value="Schule">Schule · Grün</option>
-      <option value="Family">Family · Rot</option>
-      <option value="Basketball">Basketball · Orange</option>
-      <option value="Geburtstag">Geburtstag · Gelb</option>
-      <option value="Privat">Privat · Blau</option>
-    </select>
-    <select id="eventRepeat" class="field">
-      <option value="none">Keine Wiederholung</option>
-      <option value="daily">Täglich</option>
-      <option value="weekly">Wöchentlich</option>
-      <option value="monthly">Monatlich</option>
-      <option value="yearly">Jährlich</option>
-    </select>
-    <button class="action green" onclick="saveEvent()">Speichern</button>
-    <button class="action" onclick="closeEventForm()">Abbrechen</button>
-  </div>
-
-  <div class="panel">
-    <h3>Einkaufsliste</h3>
-    <input id="shopName" class="field" placeholder="Was wird benötigt?" readonly onclick="openKeyboard('shopName')">
-    <input id="shopQuantity" class="field" placeholder="Menge (z. B. 2 Stück)" readonly onclick="openKeyboard('shopQuantity')">
-    <select id="shopCategory" class="field">
-      <option>Lebensmittel</option><option>Haushalt</option><option>Sonstiges</option>
-    </select>
-    <button class="action green" onclick="addShopping()">+ Hinzufügen</button>
-    <div id="shoppingList" style="margin-top:10px"></div>
-    <button class="action red" onclick="clearShopping()">Erledigte entfernen</button>
-  </div>
-
-  <div class="panel">
-    <h3>Aufgaben</h3>
-    <input id="taskName" class="field" placeholder="Aufgabe" readonly onclick="openKeyboard('taskName')">
-    <input id="taskWho" class="field" placeholder="Verantwortlich" readonly onclick="openKeyboard('taskWho')">
-    <input id="taskDate" class="field" type="date">
-    <select id="taskCategory" class="field">
-      <option>Allgemein</option><option>Schule</option><option>Family</option><option>Basketball</option>
-    </select>
-    <button class="action green" onclick="addTask()">+ Aufgabe hinzufügen</button>
-    <div id="taskList" style="margin-top:10px"></div>
-  </div>
-
-  <div class="panel">
-    <h3>Notizen</h3>
-    <textarea id="notes" class="field" placeholder="Gemeinsame Notizen …" readonly onclick="openKeyboard('notes')"></textarea>
-    <button class="action green" onclick="saveNotes()">Notizen speichern</button>
-  </div>
-
-  <div class="panel">
-    <h3>Taschenrechner</h3>
-    <div class="calculator-display" id="calcDisplay">0</div>
-    <div class="calc-grid" id="calcKeys"></div>
-  </div>
-
-  <div class="panel">
-    <h3>Geburtstage</h3>
-    <div id="birthdayList"></div>
-  </div>
-
-  <div class="panel">
-    <h3>Österreichische Feiertage</h3>
-    <div class="small-muted">Gesetzliche österreichweite Feiertage sind im Kalender lila markiert.</div>
-  </div>
+<div class="card">
+<h3>🏀 NBA · Letzte Ergebnisse</h3>
+<div id="nba">NBA wird geladen …</div>
+<button class="orange" onclick="loadNBA()">Aktualisieren</button>
+<div class="small">Nur abgeschlossene Spiele · maximal 4 Ergebnisse</div>
 </div>
 
-<div class="footer">HOMEVIEW FROST · MADE FOR HOME</div>
-
-<div id="specialOverlay" class="overlay">
-  <div class="special-content">
-    <div class="special-emoji" id="specialEmoji"></div>
-    <div class="special-title" id="specialTitle"></div>
-    <div class="special-text" id="specialText"></div>
-    <button class="special-close" onclick="closeSpecial()">Weiter zu Homeview</button>
-  </div>
+<div class="card">
+<h3>✨ Zitat des Tages</h3>
+<div id="quote" style="font-size:18px;line-height:1.6;font-style:italic"></div>
+<div class="small" id="quoteAuthor"></div>
 </div>
 
-<div id="keyboard" class="keyboard">
-  <div class="keyrow" id="keyRows"></div>
-  <div class="keyrow">
-    <button class="key special wide" onclick="keyPress('shift')">⇧</button>
-    <button class="key" onclick="keyPress('ä')">ä</button>
-    <button class="key" onclick="keyPress('ö')">ö</button>
-    <button class="key" onclick="keyPress('ü')">ü</button>
-    <button class="key special wide" onclick="keyPress('back')">⌫</button>
-  </div>
-  <div class="keyrow">
-    <button class="key special wide" onclick="keyPress('123')">123</button>
-    <button class="key space" onclick="keyPress(' ')">Leerzeichen</button>
-    <button class="key special wide" onclick="keyPress('done')">Fertig</button>
-  </div>
+<div class="card">
+<h3>🎂 Nächste Geburtstage</h3>
+<div id="bdayList"></div>
+</div>
+
+<div class="card full">
+<h3>📰 ORF Nachrichten</h3>
+<div id="orf">ORF-Nachrichten werden geladen …</div>
+<button class="teal" onclick="loadORF()">Aktualisieren</button>
+<div class="small">Maximal 5 Schlagzeilen · Quelle: news.ORF.at</div>
+</div>
+
+<div class="card full">
+<h3>📅 Gemeinsamer Familienkalender</h3>
+<div class="small">Cobe · Grace · Mama · Papa</div>
+<div class="cal-controls">
+<button onclick="changeMonth(-1)">‹</button>
+<span id="calTitle"></span>
+<button onclick="changeMonth(1)">›</button>
+<button class="gray" onclick="goToday()">Heute</button>
+</div>
+<div style="text-align:center;margin-bottom:5px">
+<span class="pill" id="syncState">Nur dieses Gerät · Sync nicht eingerichtet</span>
+</div>
+<table class="cal">
+<thead><tr><th>Mo</th><th>Di</th><th>Mi</th><th>Do</th><th>Fr</th><th>Sa</th><th>So</th></tr></thead>
+<tbody id="calBody"></tbody>
+</table>
+<div id="dayEvents"></div>
+<h4>Termin erstellen / bearbeiten</h4>
+<input id="evTitle" placeholder="Titel" readonly>
+<input id="evDate" type="date" inputmode="none">
+<select id="evTime">
+<option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option>
+</select>
+<input id="evPlace" placeholder="Ort" readonly>
+<textarea id="evDesc" placeholder="Beschreibung" readonly rows="2"></textarea>
+<select id="evCat">
+<option value="Schule">Schule · Grün</option>
+<option value="Privat">Privat · Blau</option>
+<option value="Basketball">Basketball · Orange</option>
+<option value="Geburtstage">Geburtstage · Gelb</option>
+<option value="Österreichische Feiertage">Feiertage · Lila</option>
+</select>
+<select id="evRepeat">
+<option value="">Keine Wiederholung</option>
+<option value="daily">Täglich</option>
+<option value="weekly">Wöchentlich</option>
+<option value="monthly">Monatlich</option>
+<option value="yearly">Jährlich</option>
+</select>
+<select id="evColor">
+<option value="#22c55e">Grün</option><option value="#3b82f6">Blau</option><option value="#f97316">Orange</option><option value="#eab308">Gelb</option><option value="#a855f7">Lila</option><option value="#2dd4bf">Türkis</option>
+</select>
+<input type="hidden" id="evId">
+<button class="green" onclick="saveEvent()">Speichern</button>
+<button class="gray" onclick="clearEventForm()">Neuer Termin</button>
+<button class="orange" onclick="deleteEvent()">Löschen</button>
+</div>
+
+<div class="card">
+<h3>🛒 Einkaufsliste</h3>
+<input id="shopName" placeholder="Artikel" readonly>
+<input id="shopQty" placeholder="Menge, z. B. 2" readonly>
+<select id="shopCat"><option>Lebensmittel</option><option>Haushalt</option><option>Getränke</option><option>Sonstiges</option></select>
+<button class="green" onclick="addShop()">Hinzufügen</button>
+<div id="shopList"></div>
+<button class="gray" onclick="clearDoneShop()">Erledigte entfernen</button>
+</div>
+
+<div class="card">
+<h3>✅ Aufgaben</h3>
+<input id="taskTitle" placeholder="Aufgabe" readonly>
+<select id="taskWho"><option>Cobe</option><option>Grace</option><option>Mama</option><option>Papa</option><option>Alle</option></select>
+<input id="taskDate" type="date" inputmode="none">
+<select id="taskCat"><option>Schule</option><option>Haushalt</option><option>Basketball</option><option>Sonstiges</option></select>
+<button class="green" onclick="addTask()">Hinzufügen</button>
+<div id="taskList"></div>
+</div>
+
+<div class="card">
+<h3>📝 Notizen</h3>
+<textarea id="noteText" placeholder="Notiz schreiben …" readonly rows="3"></textarea>
+<button class="green" onclick="addNote()">Notiz speichern</button>
+<div id="noteList"></div>
+</div>
+
+<div class="card">
+<h3>🔢 Rechner</h3>
+<div id="calcOut">0</div>
+<div class="calc">
+<button onclick="calcPress('7')">7</button><button onclick="calcPress('8')">8</button><button onclick="calcPress('9')">9</button><button class="orange" onclick="calcPress('/')">÷</button>
+<button onclick="calcPress('4')">4</button><button onclick="calcPress('5')">5</button><button onclick="calcPress('6')">6</button><button class="orange" onclick="calcPress('*')">×</button>
+<button onclick="calcPress('1')">1</button><button onclick="calcPress('2')">2</button><button onclick="calcPress('3')">3</button><button class="orange" onclick="calcPress('-')">−</button>
+<button onclick="calcPress('0')">0</button><button onclick="calcPress('.')">.</button><button class="green" onclick="calcEq()">=</button><button class="orange" onclick="calcPress('+')">+</button>
+</div>
+<button class="gray" onclick="calcClear()">C · Löschen</button>
+</div>
+
+<div class="card full">
+<h3>🎉 Familiengeburtstage & Feiertage</h3>
+<div id="allBdays"></div>
+<div class="small">Österreichische Feiertage erscheinen lila im Kalender. Geburtstage erscheinen gelb.</div>
+<button id="specialBtn" style="display:none" class="teal" onclick="showSpecial(true)">Besondere Begrüßung zeigen</button>
+</div>
+</div>
+<div class="footer">Homeview Frost · Weihnachtsgeschenk für Mama · 24.12.2026</div>
+</div>
+
+<div class="overlay" id="specialOverlay">
+<h1 id="specialTitle">Frohe Weihnachten! 🎄</h1>
+<p id="specialText">Wir wünschen euch einen wunderschönen Tag!</p>
+<p style="font-size:48px">🎄 ❄️ 🎁</p>
+<button class="teal" style="font-size:17px;padding:14px 22px" onclick="closeSpecial()">Weiter zu Homeview</button>
+</div>
+
+<div class="kb" id="kb">
+<div class="kbrow" id="kbRow1"></div>
+<div class="kbrow" id="kbRow2"></div>
+<div class="kbrow" id="kbRow3"></div>
+<div class="kbrow">
+<span class="kkey wide" onclick="kbShift()">⇧</span>
+<span class="kkey space" onclick="kbInsert(' ')">Leerzeichen</span>
+<span class="kkey wide" onclick="kbBack()">⌫</span>
+<span class="kkey wide" onclick="kbEnter()">↵</span>
+</div>
+<div class="kbrow">
+<span class="kkey" onclick="kbToggleNum()">123</span>
+<span class="kkey wide" onclick="kbDone()">Fertig ✓</span>
+</div>
 </div>
 
 <script>
-(function(){
+var activeField=null,shiftOn=false,numMode=false;
+var events=[],shopping=[],tasks=[],notes=[];
+var curYear=new Date().getFullYear(),curMonth=new Date().getMonth(),selectedDate="";
+var calcVal="0";
 
-var birthdays=[
- {name:"Mama",date:"01.12.1982"},
- {name:"Papa",date:"05.01.1982"},
- {name:"Cobe",date:"28.05.2014"},
- {name:"Grace",date:"21.07.2017"},
- {name:"Oma",date:"08.08.1954"},
- {name:"Opa",date:"02.12.1932"},
- {name:"Lola",date:"12.03.1948"},
- {name:"Onkel",date:"20.08.1986"}
+function $(id){return document.getElementById(id);}
+function pad(n){return n<10?"0"+n:""+n;}
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function escapeHTML(s){return String(s===undefined||s===null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function fmtDate(d){
+var w=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+var m=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+return w[d.getDay()]+", "+d.getDate()+". "+m[d.getMonth()]+" "+d.getFullYear();
+}
+function xhrGet(url,cb,err){
+var x=new XMLHttpRequest();x.open("GET",url,true);x.timeout=15000;
+x.onreadystatechange=function(){if(x.readyState===4){if(x.status>=200&&x.status<300)cb(x.responseText);else if(err)err(x.status);}};
+x.ontimeout=function(){if(err)err("timeout");};x.onerror=function(){if(err)err("network");};
+try{x.send();}catch(e){if(err)err(e);}
+}
+function tick(){
+var d=new Date(),h=d.getHours();
+$("clock").innerHTML=pad(h)+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
+$("dateline").innerHTML=fmtDate(d);
+var g=h<5?"Gute Nacht":h<11?"Guten Morgen":h<14?"Guten Mittag":h<18?"Guten Nachmittag":h<22?"Guten Abend":"Gute Nacht";
+$("greet").innerHTML=g+"! Schön, dass du da bist.";
+}
+tick();setInterval(tick,1000);
+
+/* WETTER */
+function weatherIcon(c){
+if(c===0)return "☀️";if(c===1)return "🌤️";if(c===2)return "⛅";if(c===3)return "☁️";
+if(c===45||c===48)return "🌫️";if(c>=51&&c<=67)return "🌧️";
+if(c>=71&&c<=77)return "❄️";if(c>=80&&c<=82)return "🌦️";
+if(c>=85&&c<=86)return "🌨️";if(c>=95)return "⛈️";return "☁️";
+}
+function weatherText(c){
+var n={0:"Klarer Himmel",1:"Überwiegend klar",2:"Teilweise bewölkt",3:"Bedeckt",45:"Nebel",48:"Nebel",51:"Leichter Nieselregen",53:"Nieselregen",55:"Starker Nieselregen",56:"Gefrierender Nieselregen",57:"Starker gefrierender Nieselregen",61:"Leichter Regen",63:"Regen",65:"Starker Regen",66:"Gefrierender Regen",67:"Starker gefrierender Regen",71:"Leichter Schneefall",73:"Schneefall",75:"Starker Schneefall",77:"Schneegriesel",80:"Regenschauer",81:"Regenschauer",82:"Starke Regenschauer",85:"Schneeschauer",86:"Starke Schneeschauer",95:"Gewitter",96:"Gewitter mit Hagel",99:"Starkes Gewitter"};
+return n[c]||"Wetter";
+}
+function loadWeather(){
+$("weather").innerHTML="Wetter wird geladen …";
+var url="https://api.open-meteo.com/v1/forecast?latitude=48.25&longitude=16.35&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FVienna&forecast_days=1";
+xhrGet(url,function(t){
+try{
+var j=JSON.parse(t),c=j.current,d=j.daily,code=c.weather_code;
+$("weather").innerHTML="<div class='weather-temp'>"+weatherIcon(code)+" "+Math.round(c.temperature_2m)+"°C</div><div>"+weatherText(code)+" · Gefühlt "+Math.round(c.apparent_temperature)+"°C</div><div class='weather-details'><div>Heute: <b>"+Math.round(d.temperature_2m_max[0])+"° / "+Math.round(d.temperature_2m_min[0])+"°</b></div><div>Regenwahrscheinlichkeit: <b>"+(d.precipitation_probability_max[0]===null?"—":d.precipitation_probability_max[0])+"%</b></div><div>Wind: <b>"+Math.round(c.wind_speed_10m)+" km/h</b></div><div>Luftfeuchtigkeit: <b>"+c.relative_humidity_2m+"%</b></div><div>Niederschlag: <b>"+c.precipitation+" mm</b></div></div>";
+}catch(e){$("weather").innerHTML="Die Wetterdaten konnten nicht verarbeitet werden. Bitte erneut versuchen.";}
+},function(){$("weather").innerHTML="Wetterdienst momentan nicht erreichbar. Bitte später erneut versuchen.";});
+}
+
+/* NBA */
+function loadNBA(){
+$("nba").innerHTML="NBA-Ergebnisse werden geladen …";
+var dates=[],now=new Date();
+for(var i=0;i<5;i++){var d=new Date(now.getTime()-i*86400000);dates.push(d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()));}
+var allGames=[],remaining=dates.length,failed=0;
+function finish(){
+remaining--;if(remaining>0)return;
+allGames.sort(function(a,b){return new Date(b.date)-new Date(a.date);});
+var unique={},games=[];
+for(var z=0;z<allGames.length;z++){if(!unique[allGames[z].id]){unique[allGames[z].id]=true;games.push(allGames[z]);}}
+games=games.slice(0,4);
+if(!games.length){$("nba").innerHTML=failed===dates.length?"Die NBA-Ergebnisse sind momentan nicht erreichbar. Bitte erneut versuchen.":"Keine abgeschlossenen Spiele in den letzten Tagen.";return;}
+var html="";
+for(var k=0;k<games.length;k++){
+var g=games[k],comp=g.competitions&&g.competitions[0];if(!comp)continue;
+var competitors=comp.competitors||[],home=null,away=null;
+for(var q=0;q<competitors.length;q++){if(competitors[q].homeAway==="home")home=competitors[q];else if(competitors[q].homeAway==="away")away=competitors[q];}
+if(!home||!away)continue;
+var hs=parseInt(home.score,10),as=parseInt(away.score,10),date=new Date(g.date);
+html+="<div class='row'><div class='small'>"+pad(date.getDate())+"."+pad(date.getMonth()+1)+"."+date.getFullYear()+" · Endstand</div><div>"+escapeHTML(away.team.abbreviation||away.team.displayName)+" <b>"+escapeHTML(away.score)+"</b> "+(as>hs?"<span class='win'>✓</span>":"")+"</div><div>"+escapeHTML(home.team.abbreviation||home.team.displayName)+" <b>"+escapeHTML(home.score)+"</b> "+(hs>as?"<span class='win'>✓</span>":"")+"</div></div>";
+}
+$("nba").innerHTML=html||"Keine abgeschlossenen Spiele gefunden.";
+}
+for(var n=0;n<dates.length;n++){
+(function(date){
+xhrGet("https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates="+date+"&limit=100",function(t){
+try{var j=JSON.parse(t),arr=j.events||[];for(var a=0;a<arr.length;a++){if(arr[a].status&&arr[a].status.type&&arr[a].status.type.completed)allGames.push(arr[a]);}}catch(e){failed++;}
+finish();
+},function(){failed++;finish();});
+})(dates[n]);
+}
+}
+
+/* ORF */
+function loadORF(){
+$("orf").innerHTML="ORF-Schlagzeilen werden geladen …";
+var url="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://rss.orf.at/news.xml");
+xhrGet(url,function(t){
+try{
+var j=JSON.parse(t);if(j.status!=="ok"||!j.items)throw new Error("RSS");
+var items=j.items.slice(0,5),html="";
+for(var i=0;i<items.length;i++){
+var link=String(items[i].link||"");if(!/^https:\/\/(orf\.at|news\.orf\.at)\//i.test(link))link="https://orf.at/";
+html+="<div class='row'><a class='link' href='"+escapeHTML(link)+"' target='_blank' rel='noopener'><b>"+escapeHTML(items[i].title)+"</b></a><div class='small'>ORF · Zum Artikel ↗</div></div>";
+}
+$("orf").innerHTML=html||"Derzeit keine Schlagzeilen verfügbar.";
+}catch(e){$("orf").innerHTML="ORF konnte die Nachrichten gerade nicht bereitstellen. Bitte erneut versuchen.";}
+},function(){$("orf").innerHTML="ORF-Nachrichten sind momentan nicht erreichbar. Bitte erneut versuchen.";});
+}
+
+/* ZITAT */
+function loadQuote(){
+var q=["Familie ist nicht nur Blut. Familie ist, wer bleibt.","Kleine Schritte jeden Tag verändern alles.","Zusammen ist alles leichter.","Man sieht nur mit dem Herzen gut.","Heute ist ein guter Tag, um freundlich zu sein.","Wer teilt, hat doppelt.","Mut ist, es trotzdem zu versuchen."];
+var a=["Familie","Homeview","Team","Antoine de Saint-Exupéry","Homeview","Familie","Homeview"];
+var d=new Date(),idx=(d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate())%q.length;
+$("quote").innerHTML="„"+q[idx]+"”";$("quoteAuthor").innerHTML="— "+a[idx];
+}
+
+/* GEBURTSTAGE */
+var BDAYS=[
+{n:"Mama",d:"01.12.1982",m:11,day:1},{n:"Papa",d:"05.01.1982",m:0,day:5},
+{n:"Cobe",d:"28.05.2014",m:4,day:28},{n:"Grace",d:"21.07.2017",m:6,day:21},
+{n:"Oma",d:"08.08.1954",m:7,day:8},{n:"Opa",d:"02.12.1932",m:11,day:2},
+{n:"Lola",d:"12.03.1948",m:2,day:12},{n:"Onkel",d:"20.08.1986",m:7,day:20}
 ];
-
-var colors={
- "Schule":"#65c98c",
- "Family":"#e47786",
- "Basketball":"#f2a04b",
- "Geburtstag":"#f0cf65",
- "Privat":"#69a9ee",
- "Feiertag":"#b99aff"
-};
-
-var quotes=[
- ["Der Weg ist das Ziel.","Konfuzius"],
- ["Große Dinge entstehen aus kleinen Schritten.","Unbekannt"],
- ["Erfolg beginnt mit dem Versuch.","Unbekannt"],
- ["Glaube an dich und bleib dran.","Unbekannt"],
- ["Jeder Tag ist eine neue Chance.","Unbekannt"],
- ["Wer übt, wird besser.","Unbekannt"],
- ["Träume groß. Fang klein an.","Unbekannt"],
- ["Ausdauer führt zum Ziel.","Unbekannt"],
- ["Gib dein Bestes – jeden Tag.","Unbekannt"],
- ["Es ist nie zu spät, etwas Neues zu lernen.","Unbekannt"],
- ["Der einzige Weg, etwas gut zu können, ist es zu tun.","Unbekannt"]
-];
-
-var monthNames=["Jänner","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
-var weekdays=["Mo","Di","Mi","Do","Fr","Sa","So"];
-var events=readStore("hv_events",[]);
-var shopping=readStore("hv_shopping",[]);
-var tasks=readStore("hv_tasks",[]);
-var notes=readStore("hv_notes","");
-var currentMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
-var selectedDate=dateKey(new Date());
-var editingEvent=-1;
-var calcValue="0";
-var calcFresh=false;
-var keyboardTarget=null;
-var keyboardShift=false;
-var specialDate="";
-var nbaLoaded=false;
-
-function readStore(key,fallback){
- try{
-  var v=localStorage.getItem(key);
-  return v?JSON.parse(v):fallback;
- }catch(e){return fallback;}
+function birthdayNext(b){
+var now=new Date(),year=now.getFullYear(),d=new Date(year,b.m,b.day);
+if(d<new Date(year,now.getMonth(),now.getDate()))d=new Date(year+1,b.m,b.day);
+return d;
 }
-function saveStore(key,value){
- try{localStorage.setItem(key,JSON.stringify(value));}catch(e){}
+function renderBdays(){
+var h="",sorted=BDAYS.slice();
+sorted.sort(function(a,b){return birthdayNext(a)-birthdayNext(b);});
+for(var i=0;i<BDAYS.length;i++){var b=BDAYS[i],next=birthdayNext(b),age=next.getFullYear()-parseInt(b.d.split(".")[2],10);h+="<div class='row'>🎂 <b>"+b.n+"</b> · "+b.d+" · wird "+age+"</div>";}
+$("allBdays").innerHTML=h;
+var h2="";
+for(var k=0;k<3;k++){
+var x=sorted[k],nd=birthdayNext(x);
+var diff=Math.ceil((new Date(nd.getFullYear(),nd.getMonth(),nd.getDate())-new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()))/86400000);
+h2+="<div class='row'>🎂 <b>"+x.n+"</b> · "+pad(x.day)+"."+pad(x.m+1)+". · in "+diff+" Tagen</div>";
 }
-function pad(n){return n<10?"0"+n:n;}
-function dateKey(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
-function parseKey(s){
- var p=s.split("-");
- return new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
-}
-function escapeHTML(s){
- return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-}
-function xhr(url,callback){
- var x=new XMLHttpRequest();
- try{
-  x.open("GET",url,true);
-  x.onreadystatechange=function(){
-   if(x.readyState===4){
-    if(x.status>=200&&x.status<300){callback(null,x.responseText);}
-    else{callback(new Error("HTTP "+x.status));}
-   }
-  };
-  x.onerror=function(){callback(new Error("Verbindung fehlgeschlagen"));};
-  x.send(null);
- }catch(e){callback(e);}
+$("bdayList").innerHTML=h2;
 }
 
-window.showPage=function(name){
- document.getElementById("home").className="page"+(name==="home"?" active":"");
- document.getElementById("family").className="page"+(name==="family"?" active":"");
- document.getElementById("navHome").className=name==="home"?"active":"";
- document.getElementById("navFamily").className=name==="family"?"family active":"family";
- if(name==="family"){renderCalendar();renderShopping();renderTasks();renderBirthdays();}
- closeKeyboard();
-};
-
-function updateClock(){
- var d=new Date();
- var time=pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
- document.getElementById("clock").innerHTML=time;
- document.getElementById("clockDate").innerHTML=pad(d.getDate())+"."+pad(d.getMonth()+1)+"."+d.getFullYear();
- document.getElementById("dateLine").innerHTML=weekdays[(d.getDay()+6)%7]+", "+d.getDate()+". "+monthNames[d.getMonth()]+" "+d.getFullYear();
- var h=d.getHours();
- var greet=h<11?"Guten Morgen!":h<18?"Guten Tag!":"Guten Abend!";
- document.getElementById("greeting").innerHTML=greet;
+/* FEIERTAGE */
+function easter(y){
+var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+return new Date(y,mo-1,day);
+}
+function holidaysForYear(y){
+var list=[];
+function add(mo,day,name){list.push({date:y+"-"+pad(mo)+"-"+pad(day),title:name,cat:"Österreichische Feiertage",color:"#a855f7"});}
+add(1,1,"Neujahr");add(1,6,"Heilige Drei Könige");
+var e=easter(y),dates=[[1,"Ostermontag"],[39,"Christi Himmelfahrt"],[50,"Pfingstmontag"],[60,"Fronleichnam"]];
+for(var i=0;i<dates.length;i++){var d=new Date(e.getTime()+dates[i][0]*86400000);add(d.getMonth()+1,d.getDate(),dates[i][1]);}
+add(5,1,"Staatsfeiertag");add(8,15,"Mariä Himmelfahrt");add(10,26,"Nationalfeiertag");add(11,1,"Allerheiligen");add(12,8,"Mariä Empfängnis");add(12,25,"Christtag");add(12,26,"Stefanitag");
+return list;
 }
 
-function dailyQuote(){
- var d=new Date();
- var day=Math.floor(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/86400000);
- var q=quotes[((day%quotes.length)+quotes.length)%quotes.length];
- document.getElementById("quoteText").innerHTML="„"+q[0]+"“";
- document.getElementById("quoteAuthor").innerHTML="— "+q[1];
+/* KALENDER */
+function occursOn(ev,ds){
+if(ev.date===ds)return true;
+if(!ev.repeat)return false;
+var start=new Date(ev.date+"T12:00:00"),target=new Date(ds+"T12:00:00");
+if(target<start)return false;
+if(ev.repeat==="daily")return true;
+if(ev.repeat==="weekly")return Math.round((target-start)/86400000)%7===0;
+if(ev.repeat==="monthly")return target.getDate()===start.getDate();
+if(ev.repeat==="yearly")return target.getMonth()===start.getMonth()&&target.getDate()===start.getDate();
+return false;
+}
+function buildMonthEventMap(){
+var map={},days=new Date(curYear,curMonth+1,0).getDate();
+var auto=holidaysForYear(curYear);
+for(var b=0;b<BDAYS.length;b++){
+auto.push({date:curYear+"-"+pad(BDAYS[b].m+1)+"-"+pad(BDAYS[b].day),title:"Geburtstag "+BDAYS[b].n,cat:"Geburtstage",color:"#eab308"});
+}
+for(var i=0;i<auto.length;i++){
+if(!map[auto[i].date])map[auto[i].date]=[];
+map[auto[i].date].push(auto[i]);
+}
+for(var day=1;day<=days;day++){
+var ds=curYear+"-"+pad(curMonth+1)+"-"+pad(day);
+for(var e=0;e<events.length;e++){
+if(occursOn(events[e],ds)){
+if(!map[ds])map[ds]=[];
+map[ds].push(events[e]);
+}
+}
+}
+return map;
+}
+var monthEventMap={};
+function eventsOn(ds){return monthEventMap[ds]||[];}
+function renderCal(){
+var months=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+$("calTitle").innerHTML=months[curMonth]+" "+curYear;
+var first=new Date(curYear,curMonth,1),start=(first.getDay()+6)%7,days=new Date(curYear,curMonth+1,0).getDate();
+monthEventMap=buildMonthEventMap();
+var html="<tr>";
+for(var i=0;i<start;i++)html+="<td></td>";
+for(var d=1;d<=days;d++){
+if((start+d-1)%7===0&&d!==1)html+="</tr><tr>";
+var ds=curYear+"-"+pad(curMonth+1)+"-"+pad(d);
+var cls=(ds===todayStr()?"today ":"")+(ds===selectedDate?"selected":"");
+var list=monthEventMap[ds]||[],dots="";
+for(var e=0;e<list.length&&e<2;e++){
+dots+="<span class='dot' style='color:"+escapeHTML(list[e].color||"#fff")+"'>● "+escapeHTML(list[e].title)+"</span>";
+}
+if(list.length>2)dots+="<span class='cal-more'>+"+(list.length-2)+" weitere</span>";
+html+="<td class='"+cls+"' onclick=\"selectDay('"+ds+"')\"><b>"+d+"</b>"+dots+"</td>";
+}
+html+="</tr>";
+$("calBody").innerHTML=html;
+renderDay();
+}
+function selectDay(ds){
+selectedDate=ds;
+var list=eventsOn(ds),h="<h4>Termine am "+ds+"</h4>";
+if(!list.length)h+="<div class='small'>Keine Termine an diesem Tag.</div>";
+for(var i=0;i<list.length;i++){
+h+="<div class='row'><b style='color:"+escapeHTML(list[i].color||"#fff")+"'>● "+escapeHTML(list[i].title)+"</b><div class='small'>"+escapeHTML(list[i].time||"")+" "+escapeHTML(list[i].place||"")+" · "+escapeHTML(list[i].cat||"")+"</div>"+(list[i].id?"<button class='sm gray' onclick=\"editEvent('"+escapeHTML(list[i].id)+"')\">Bearbeiten</button>":"")+"</div>";
+}
+$("dayEvents").innerHTML=h;
+if(!$("evId").value)$("evDate").value=ds;
+updateSelectedCell();
+}
+function renderDay(){if(selectedDate)selectDay(selectedDate);}
+function updateSelectedCell(){
+var cells=$("calBody").getElementsByTagName("td");
+for(var i=0;i<cells.length;i++)cells[i].className=cells[i].className.replace(/\s*selected/g,"");
+var d=parseInt(selectedDate.split("-")[2],10);
+var first=new Date(curYear,curMonth,1),offset=(first.getDay()+6)%7;
+var index=offset+d-1;
+if(cells[index])cells[index].className+=" selected";
+}
+function changeMonth(n){
+curMonth+=n;
+if(curMonth<0){curMonth=11;curYear--;}
+if(curMonth>11){curMonth=0;curYear++;}
+renderCal();
+}
+function goToday(){
+var d=new Date();curYear=d.getFullYear();curMonth=d.getMonth();selectedDate=todayStr();
+renderCal();selectDay(selectedDate);
+}
+function saveEvent(){
+var title=$("evTitle").value;
+if(!title){alert("Bitte gib einen Titel ein.");return;}
+var id=$("evId").value||("e"+new Date().getTime());
+var ev={id:id,title:title,date:$("evDate").value||todayStr(),time:$("evTime").value,place:$("evPlace").value,desc:$("evDesc").value,cat:$("evCat").value,color:$("evColor").value,repeat:$("evRepeat").value};
+var found=false;
+for(var i=0;i<events.length;i++){if(events[i].id===id){events[i]=ev;found=true;break;}}
+if(!found)events.push(ev);
+saveAll();selectedDate=ev.date;
+var dt=new Date(ev.date+"T12:00:00");curYear=dt.getFullYear();curMonth=dt.getMonth();
+renderCal();selectDay(selectedDate);clearEventForm();alert("Termin gespeichert!");
+}
+function editEvent(id){
+for(var i=0;i<events.length;i++){
+if(events[i].id===id){
+var ev=events[i];
+$("evId").value=ev.id;$("evTitle").value=ev.title;$("evDate").value=ev.date;
+$("evTime").value=ev.time||"09:00";$("evPlace").value=ev.place||"";$("evDesc").value=ev.desc||"";
+$("evCat").value=ev.cat||"Privat";$("evColor").value=ev.color||"#3b82f6";$("evRepeat").value=ev.repeat||"";
+window.scrollTo(0,$("evTitle").offsetTop-30);return;
+}
+}
+}
+function deleteEvent(){
+var id=$("evId").value;if(!id)return;
+if(!confirm("Diesen Termin wirklich löschen?"))return;
+events=events.filter(function(x){return x.id!==id;});
+saveAll();renderCal();clearEventForm();
+}
+function clearEventForm(){
+$("evId").value="";$("evTitle").value="";$("evPlace").value="";$("evDesc").value="";
+$("evDate").value=selectedDate||todayStr();$("evTime").value="09:00";$("evRepeat").value="";
+$("evCat").value="Privat";$("evColor").value="#3b82f6";
 }
 
-function weatherDescription(code){
- if(code===0)return ["☀️","Klar"];
- if(code===1||code===2)return ["🌤️","Teilweise bewölkt"];
- if(code===3)return ["☁️","Bewölkt"];
- if(code===45||code===48)return ["🌫️","Nebel"];
- if(code>=51&&code<=67)return ["🌧️","Nieselregen / Regen"];
- if(code>=71&&code<=77)return ["❄️","Schnee"];
- if(code>=80&&code<=82)return ["🌦️","Regenschauer"];
- if(code>=95)return ["⛈️","Gewitter"];
- return ["🌡️","Wetter"];
+/* EINKAUFSLISTE */
+function renderShop(){
+var h="";
+for(var i=0;i<shopping.length;i++){
+var s=shopping[i];
+h+="<div class='row'><label><input type='checkbox' "+(s.done?"checked":"")+" onchange='toggleShop("+i+")'><b>"+escapeHTML(s.name)+"</b></label><div class='small'>"+escapeHTML(s.qty)+" · "+escapeHTML(s.cat)+" <button class='sm gray' onclick='delShop("+i+")'>✕</button></div></div>";
 }
-
-window.loadWeather=function(){
- var box=document.getElementById("weather");
- var url="https://api.open-meteo.com/v1/forecast?latitude=48.25&longitude=16.33&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FVienna";
- xhr(url,function(err,response){
-  if(err){box.innerHTML='<div class="status">Wetter momentan nicht erreichbar. Bitte später erneut versuchen.</div>';return;}
-  try{
-   var data=JSON.parse(response);
-   var c=data.current;
-   var desc=weatherDescription(c.weather_code);
-   var high=data.daily.temperature_2m_max[0];
-   var low=data.daily.temperature_2m_min[0];
-   box.innerHTML='<div><span class="weather-icon">'+desc[0]+'</span><span class="weather-temp">'+Math.round(c.temperature_2m)+'°</span></div>'+
-   '<div style="margin-top:5px">'+desc[1]+'</div>'+
-   '<div class="small-muted" style="margin-top:8px">Gefühlt '+Math.round(c.apparent_temperature)+'° · Wind '+Math.round(c.wind_speed_10m)+' km/h</div>'+
-   '<div class="small-muted">Heute '+Math.round(low)+'° / '+Math.round(high)+'°</div>';
-  }catch(e){box.innerHTML='<div class="status">Wetterdaten konnten nicht gelesen werden.</div>';}
- });
-};
-
-window.loadORF=function(){
- var box=document.getElementById("orf");
- var feed="https%3A%2F%2Frss.orf.at%2Fnews.xml";
- var url="https://api.rss2json.com/v1/api.json?rss_url="+feed;
- xhr(url,function(err,response){
-  if(err){box.innerHTML='<div class="status">ORF-Nachrichten momentan nicht erreichbar.</div>';return;}
-  try{
-   var data=JSON.parse(response);
-   if(!data.items||!data.items.length)throw new Error("Keine Meldungen");
-   var html="";
-   var count=Math.min(5,data.items.length);
-   for(var i=0;i<count;i++){
-    var item=data.items[i];
-    html+='<a class="news-item" target="_blank" rel="noopener" href="'+escapeHTML(item.link)+'">'+escapeHTML(item.title)+'</a>';
-   }
-   box.innerHTML=html;
-  }catch(e){box.innerHTML='<div class="status">ORF-Feed derzeit nicht verfügbar.</div>';}
- });
-};
-
-window.loadNBA=function(){
- var box=document.getElementById("nba");
- box.innerHTML='<div class="status">NBA-Ergebnisse werden geladen …</div>';
- var d=new Date();
- var dates=[];
- for(var i=0;i<3;i++){
-  var day=new Date(d.getFullYear(),d.getMonth(),d.getDate()-i);
-  dates.push(day.getFullYear()+pad(day.getMonth()+1)+pad(day.getDate()));
- }
- var all=[];
- var pending=dates.length;
- for(var j=0;j<dates.length;j++){
-  (function(date){
-   var url="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates="+date+"&limit=100";
-   xhr(url,function(err,response){
-    if(!err){
-     try{
-      var data=JSON.parse(response);
-      if(data.events){
-       for(var k=0;k<data.events.length;k++){
-        var ev=data.events[k];
-        if(ev.status&&ev.status.type&&ev.status.type.completed&&ev.competitions&&ev.competitions[0]){
-         var comp=ev.competitions[0];
-         var competitors=comp.competitors||[];
-         if(competitors.length===2){
-          var home=competitors[0],away=competitors[1];
-          all.push({
-           name:(away.team.abbreviation||away.team.displayName)+" "+away.score+" : "+home.score+" "+(home.team.abbreviation||home.team.displayName),
-           date:ev.date||""
-          });
-         }
-        }
-       }
-      }
-     }catch(e){}
-    }
-    pending--;
-    if(pending===0)showNBA(all);
-   });
-  })(dates[j]);
- }
-};
-
-function showNBA(games){
- var box=document.getElementById("nba");
- games.sort(function(a,b){return b.date.localeCompare(a.date);});
- var unique=[];
- var seen={};
- for(var i=0;i<games.length;i++){
-  if(!seen[games[i].name]){seen[games[i].name]=true;unique.push(games[i]);}
- }
- if(!unique.length){
-  box.innerHTML='<div class="status">Keine abgeschlossenen Spiele in den letzten Tagen gefunden.</div>';
-  return;
- }
- var html="";
- for(var j=0;j<Math.min(4,unique.length);j++){
-  html+='<div class="result"><strong>'+escapeHTML(unique[j].name)+'</strong></div>';
- }
- box.innerHTML=html;
+$("shopList").innerHTML=h||"<div class='small'>Die Einkaufsliste ist leer.</div>";
 }
+function addShop(){var name=$("shopName").value;if(!name)return;shopping.push({name:name,qty:$("shopQty").value||"1",cat:$("shopCat").value,done:false});$("shopName").value="";$("shopQty").value="";saveAll();renderShop();}
+function toggleShop(i){shopping[i].done=!shopping[i].done;saveAll();renderShop();}
+function delShop(i){shopping.splice(i,1);saveAll();renderShop();}
+function clearDoneShop(){shopping=shopping.filter(function(x){return !x.done;});saveAll();renderShop();}
 
-function easterDate(year){
- var a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3);
- var h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
- var month=Math.floor((h+l-7*m+114)/31);
- var day=((h+l-7*m+114)%31)+1;
- return new Date(year,month-1,day);
-}
-function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
-
-function holidays(year){
- var e=easterDate(year);
- var list=[
-  ["Neujahr",new Date(year,0,1)],
-  ["Heilige Drei Könige",new Date(year,0,6)],
-  ["Ostermontag",addDays(e,1)],
-  ["Staatsfeiertag",new Date(year,4,1)],
-  ["Christi Himmelfahrt",addDays(e,39)],
-  ["Pfingstmontag",addDays(e,50)],
-  ["Fronleichnam",addDays(e,60)],
-  ["Mariä Himmelfahrt",new Date(year,7,15)],
-  ["Nationalfeiertag",new Date(year,9,26)],
-  ["Allerheiligen",new Date(year,10,1)],
-  ["Mariä Empfängnis",new Date(year,11,8)],
-  ["Christtag",new Date(year,11,25)],
-  ["Stefanitag",new Date(year,11,26)]
- ];
- return list;
-}
-
-function birthdayEvents(year){
- var a=[];
- for(var i=0;i<birthdays.length;i++){
-  var p=birthdays[i].date.split(".");
-  a.push({
-   title:birthdays[i].name+" hat Geburtstag",
-   date:year+"-"+pad(Number(p[1]))+"-"+pad(Number(p[0])),
-   time:"",
-   category:"Geburtstag",
-   location:"",
-   repeat:"yearly",
-   fixed:true
-  });
- }
- return a;
-}
-
-function eventsForDate(key){
- var d=parseKey(key),out=[],year=d.getFullYear();
- var h=holidays(year);
- for(var i=0;i<h.length;i++){
-  if(dateKey(h[i][1])===key){
-   out.push({title:h[i][0],date:key,time:"",category:"Feiertag",fixed:true});
-  }
- }
- var b=birthdayEvents(year);
- for(var j=0;j<b.length;j++){if(b[j].date===key)out.push(b[j]);}
- for(var k=0;k<events.length;k++){
-  var ev=events[k],start=parseKey(ev.date),match=false;
-  if(ev.date===key)match=true;
-  else if(ev.repeat==="daily"&&d>=start)match=true;
-  else if(ev.repeat==="weekly"&&d>=start&&Math.floor((d-start)/86400000)%7===0)match=true;
-  else if(ev.repeat==="monthly"&&d>=start&&d.getDate()===start.getDate())match=true;
-  else if(ev.repeat==="yearly"&&d>=start&&d.getDate()===start.getDate()&&d.getMonth()===start.getMonth())match=true;
-  if(match)out.push(ev);
- }
- out.sort(function(a,b){return (a.time||"").localeCompare(b.time||"");});
- return out;
-}
-
-function renderCalendar(){
- var year=currentMonth.getFullYear(),month=currentMonth.getMonth();
- document.getElementById("monthLabel").innerHTML=monthNames[month]+" "+year;
- var first=new Date(year,month,1);
- var offset=(first.getDay()+6)%7;
- var days=new Date(year,month+1,0).getDate();
- var html="";
- for(var h=0;h<7;h++)html+='<div class="cal-cell head">'+weekdays[h]+'</div>';
- for(var i=0;i<offset;i++)html+='<div class="cal-cell empty"></div>';
- for(var day=1;day<=days;day++){
-  var key=year+"-"+pad(month+1)+"-"+pad(day);
-  var list=eventsForDate(key);
-  var cls="cal-cell";
-  if(key===selectedDate)cls+=" selected";
-  if(key===dateKey(new Date()))cls+=" today";
-  var dot="";
-  if(list.length){
-   var c=colors[list[0].category]||"#b99aff";
-   dot='<span class="dots" style="color:'+c+'">●'+(list.length>1?"●":"")+'</span>';
-  }
-  html+='<div class="'+cls+'" onclick="selectDate(\''+key+'\')">'+day+dot+'</div>';
- }
- document.getElementById("calendarGrid").innerHTML=html;
- renderDayEvents();
-}
-
-window.changeMonth=function(n){
- currentMonth=new Date(currentMonth.getFullYear(),currentMonth.getMonth()+n,1);
- renderCalendar();
-};
-window.selectDate=function(key){
- selectedDate=key;
- renderCalendar();
-};
-function renderDayEvents(){
- var d=parseKey(selectedDate);
- document.getElementById("selectedDateTitle").innerHTML="Termine am "+pad(d.getDate())+"."+pad(d.getMonth()+1)+"."+d.getFullYear();
- var list=eventsForDate(selectedDate),html="";
- if(!list.length)html='<div class="small-muted">Keine Termine an diesem Tag.</div>';
- for(var i=0;i<list.length;i++){
-  var ev=list[i];
-  var color=colors[ev.category]||"#b99aff";
-  html+='<div class="event-line"><span class="event-dot" style="background:'+color+'"></span><strong>'+escapeHTML(ev.time||"Ganztägig")+' · '+escapeHTML(ev.title)+'</strong>';
-  if(ev.location)html+='<div class="small-muted">'+escapeHTML(ev.location)+'</div>';
-  if(!ev.fixed){
-   html+='<button class="action" onclick="editEvent('+events.indexOf(ev)+')">Bearbeiten</button> <button class="action red" onclick="deleteEvent('+events.indexOf(ev)+')">Löschen</button>';
-  }
-  html+='</div>';
- }
- document.getElementById("dayEvents").innerHTML=html;
-}
-window.openEventForm=function(){
- editingEvent=-1;
- document.getElementById("eventFormTitle").innerHTML="Neuer Termin";
- document.getElementById("eventTitle").value="";
- document.getElementById("eventDate").value=selectedDate;
- document.getElementById("eventTime").value="";
- document.getElementById("eventLocation").value="";
- document.getElementById("eventCategory").value="Family";
- document.getElementById("eventRepeat").value="none";
- document.getElementById("eventForm").style.display="block";
-};
-window.closeEventForm=function(){document.getElementById("eventForm").style.display="none";closeKeyboard();};
-window.saveEvent=function(){
- var title=document.getElementById("eventTitle").value;
- var date=document.getElementById("eventDate").value;
- if(!title||!date){alert("Bitte Titel und Datum eingeben.");return;}
- var ev={
-  title:title,date:date,time:document.getElementById("eventTime").value,
-  location:document.getElementById("eventLocation").value,
-  category:document.getElementById("eventCategory").value,
-  repeat:document.getElementById("eventRepeat").value
- };
- if(editingEvent>=0)events[editingEvent]=ev;else events.push(ev);
- saveStore("hv_events",events);
- selectedDate=date;
- var p=date.split("-");
- currentMonth=new Date(Number(p[0]),Number(p[1])-1,1);
- closeEventForm();
- renderCalendar();
-};
-window.editEvent=function(index){
- var ev=events[index];if(!ev)return;
- editingEvent=index;
- document.getElementById("eventFormTitle").innerHTML="Termin bearbeiten";
- document.getElementById("eventTitle").value=ev.title;
- document.getElementById("eventDate").value=ev.date;
- document.getElementById("eventTime").value=ev.time||"";
- document.getElementById("eventLocation").value=ev.location||"";
- document.getElementById("eventCategory").value=ev.category;
- document.getElementById("eventRepeat").value=ev.repeat||"none";
- document.getElementById("eventForm").style.display="block";
-};
-window.deleteEvent=function(index){
- if(confirm("Diesen Termin wirklich löschen?")){
-  events.splice(index,1);saveStore("hv_events",events);renderCalendar();
- }
-};
-
-window.addShopping=function(){
- var name=document.getElementById("shopName").value;
- if(!name){alert("Bitte einen Artikel eingeben.");return;}
- shopping.push({name:name,quantity:document.getElementById("shopQuantity").value,category:document.getElementById("shopCategory").value,done:false});
- saveStore("hv_shopping",shopping);
- document.getElementById("shopName").value="";
- document.getElementById("shopQuantity").value="";
- renderShopping();
-};
-function renderShopping(){
- var box=document.getElementById("shoppingList"),html="";
- if(!shopping.length){box.innerHTML='<div class="small-muted">Noch keine Einträge.</div>';return;}
- for(var i=0;i<shopping.length;i++){
-  var s=shopping[i];
-  html+='<div class="list-row"><span class="'+(s.done?"done":"")+'">'+escapeHTML(s.name)+' '+escapeHTML(s.quantity||"")+'</span><div class="small-muted">'+escapeHTML(s.category)+'</div><button class="action red" onclick="deleteShopping('+i+')">×</button><button class="action green" onclick="toggleShopping('+i+')">'+(s.done?"↶":"✓")+'</button></div>';
- }
- box.innerHTML=html;
-}
-window.toggleShopping=function(i){shopping[i].done=!shopping[i].done;saveStore("hv_shopping",shopping);renderShopping();};
-window.deleteShopping=function(i){shopping.splice(i,1);saveStore("hv_shopping",shopping);renderShopping();};
-window.clearShopping=function(){
- var a=[];for(var i=0;i<shopping.length;i++)if(!shopping[i].done)a.push(shopping[i]);
- shopping=a;saveStore("hv_shopping",shopping);renderShopping();
-};
-
-window.addTask=function(){
- var name=document.getElementById("taskName").value;
- if(!name){alert("Bitte eine Aufgabe eingeben.");return;}
- tasks.push({name:name,who:document.getElementById("taskWho").value,date:document.getElementById("taskDate").value,category:document.getElementById("taskCategory").value,done:false});
- saveStore("hv_tasks",tasks);
- document.getElementById("taskName").value="";
- document.getElementById("taskWho").value="";
- renderTasks();
-};
+/* AUFGABEN */
 function renderTasks(){
- var box=document.getElementById("taskList"),html="";
- if(!tasks.length){box.innerHTML='<div class="small-muted">Keine offenen Aufgaben.</div>';return;}
- for(var i=0;i<tasks.length;i++){
-  var t=tasks[i];
-  html+='<div class="list-row"><span class="'+(t.done?"done":"")+'">'+escapeHTML(t.name)+'</span><div class="small-muted">'+escapeHTML(t.who||"Nicht zugewiesen")+' · '+escapeHTML(t.date||"Kein Datum")+' · '+escapeHTML(t.category)+'</div><button class="action red" onclick="deleteTask('+i+')">×</button><button class="action green" onclick="toggleTask('+i+')">'+(t.done?"↶":"✓")+'</button></div>';
- }
- box.innerHTML=html;
+var h="";
+for(var i=0;i<tasks.length;i++){
+var t=tasks[i];
+h+="<div class='row'><label><input type='checkbox' "+(t.done?"checked":"")+" onchange='toggleTask("+i+")'><b>"+escapeHTML(t.title)+"</b></label><div class='small'>"+escapeHTML(t.who)+" · "+escapeHTML(t.date)+" · "+escapeHTML(t.cat)+" <button class='sm gray' onclick='delTask("+i+")'>✕</button></div></div>";
 }
-window.toggleTask=function(i){tasks[i].done=!tasks[i].done;saveStore("hv_tasks",tasks);renderTasks();};
-window.deleteTask=function(i){tasks.splice(i,1);saveStore("hv_tasks",tasks);renderTasks();};
+$("taskList").innerHTML=h||"<div class='small'>Keine Aufgaben vorhanden.</div>";
+}
+function addTask(){var title=$("taskTitle").value;if(!title)return;tasks.push({title:title,who:$("taskWho").value,date:$("taskDate").value||todayStr(),cat:$("taskCat").value,done:false});$("taskTitle").value="";saveAll();renderTasks();}
+function toggleTask(i){tasks[i].done=!tasks[i].done;saveAll();renderTasks();}
+function delTask(i){tasks.splice(i,1);saveAll();renderTasks();}
 
-document.getElementById("notes").value=notes;
-window.saveNotes=function(){
- notes=document.getElementById("notes").value;
- saveStore("hv_notes",notes);
- alert("Notizen gespeichert.");
-};
+/* NOTIZEN */
+function renderNotes(){
+var h="";
+for(var i=0;i<notes.length;i++){h+="<div class='row'>"+escapeHTML(notes[i].text).replace(/\n/g,"<br>")+" <button class='sm gray' onclick='delNote("+i+")'>Löschen</button></div>";}
+$("noteList").innerHTML=h||"<div class='small'>Noch keine Notizen.</div>";
+}
+function addNote(){var text=$("noteText").value;if(!text)return;notes.push({text:text});$("noteText").value="";saveAll();renderNotes();}
+function delNote(i){notes.splice(i,1);saveAll();renderNotes();}
 
-function renderBirthdays(){
- var html="";
- for(var i=0;i<birthdays.length;i++){
-  html+='<div class="list-row">'+escapeHTML(birthdays[i].name)+' <span class="small-muted" style="float:right">'+escapeHTML(birthdays[i].date)+'</span></div>';
- }
- document.getElementById("birthdayList").innerHTML=html;
+/* SPEICHERN */
+function saveAll(){
+try{
+localStorage.setItem("hv_events",JSON.stringify(events));
+localStorage.setItem("hv_shop",JSON.stringify(shopping));
+localStorage.setItem("hv_tasks",JSON.stringify(tasks));
+localStorage.setItem("hv_notes",JSON.stringify(notes));
+}catch(e){$("syncState").innerHTML="Speicherproblem";}
+}
+function loadAll(){
+try{
+events=JSON.parse(localStorage.getItem("hv_events")||"[]");
+shopping=JSON.parse(localStorage.getItem("hv_shop")||"[]");
+tasks=JSON.parse(localStorage.getItem("hv_tasks")||"[]");
+notes=JSON.parse(localStorage.getItem("hv_notes")||"[]");
+if(!Array.isArray(events))events=[];
+if(!Array.isArray(shopping))shopping=[];
+if(!Array.isArray(tasks))tasks=[];
+if(!Array.isArray(notes))notes=[];
+}catch(e){events=[];shopping=[];tasks=[];notes=[];}
+renderShop();renderTasks();renderNotes();
 }
 
-function setupCalculator(){
- var keys=["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","=","+","C","⌫","(",")"];
- var html="";
- for(var i=0;i<keys.length;i++){
-  html+='<div class="calc-key"><button onclick="calcPress(\''+keys[i]+'\')">'+keys[i]+'</button></div>';
- }
- document.getElementById("calcKeys").innerHTML=html;
+/* RECHNER */
+function calcPress(v){
+if(calcVal==="0"&&v!==".")calcVal="";
+if(v==="."&&calcVal.split(/[+\-*\/]/).pop().indexOf(".")!==-1)return;
+calcVal+=v;$("calcOut").innerHTML=escapeHTML(calcVal);
 }
-window.calcPress=function(k){
- if(k==="C"){calcValue="0";calcFresh=false;}
- else if(k==="⌫"){calcValue=calcValue.length>1?calcValue.substring(0,calcValue.length-1):"0";}
- else if(k==="="){
-  try{
-   var expression=calcValue.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");
-   if(!/^[0-9+\-*/(). ]+$/.test(expression))throw new Error("Ungültig");
-   var result=Function("return ("+expression+")")();
-   if(!isFinite(result))throw new Error("Ungültig");
-   calcValue=String(Math.round(result*100000000)/100000000);
-  }catch(e){calcValue="Fehler";}
-  calcFresh=true;
- }else{
-  if(calcValue==="0"||calcFresh){calcValue="";calcFresh=false;}
-  calcValue+=k;
- }
- document.getElementById("calcDisplay").innerHTML=escapeHTML(calcValue);
-};
-
-window.openKeyboard=function(id){
- keyboardTarget=document.getElementById(id);
- if(!keyboardTarget)return;
- keyboardTarget.setAttribute("readonly","readonly");
- document.getElementById("keyboard").className="keyboard show";
- renderKeyboard();
-};
-window.closeKeyboard=function(){
- document.getElementById("keyboard").className="keyboard";
- keyboardTarget=null;
-};
-function renderKeyboard(){
- var rows=["qwertzuiop","asdfghjkl","yxcvbnm"];
- var html="";
- for(var r=0;r<rows.length;r++){
-  for(var i=0;i<rows[r].length;i++){
-   var c=rows[r].charAt(i);
-   if(keyboardShift)c=c.toUpperCase();
-   html+='<button class="key" onclick="keyPress(\''+c+'\')">'+c+'</button>';
-  }
-  html+="</div><div class='keyrow'>";
- }
- document.getElementById("keyRows").innerHTML=html;
+function calcClear(){calcVal="0";$("calcOut").innerHTML="0";}
+function calculateExpression(str){
+var tokens=str.match(/\d+(?:\.\d+)?|[+\-*\/]/g);
+if(!tokens||tokens.join("")!==str.replace(/\s/g,""))throw new Error("Ungültig");
+var values=[],ops=[],i=0;
+function precedence(op){return op==="+"||op==="-"?1:2;}
+function apply(){
+var b=values.pop(),a=values.pop(),op=ops.pop();
+if(op==="+")values.push(a+b);else if(op==="-")values.push(a-b);else if(op==="*")values.push(a*b);else if(op==="/"){if(b===0)throw new Error("Division durch 0");values.push(a/b);}
 }
-window.keyPress=function(k){
- if(!keyboardTarget)return;
- if(k==="done"){closeKeyboard();return;}
- if(k==="shift"){keyboardShift=!keyboardShift;renderKeyboard();return;}
- if(k==="back"){keyboardTarget.value=keyboardTarget.value.substring(0,keyboardTarget.value.length-1);return;}
- if(k==="123"){
-  document.getElementById("keyRows").innerHTML='<div class="keyrow">'+
-  '<button class="key" onclick="keyPress(\'1\')">1</button><button class="key" onclick="keyPress(\'2\')">2</button><button class="key" onclick="keyPress(\'3\')">3</button><button class="key" onclick="keyPress(\'4\')">4</button><button class="key" onclick="keyPress(\'5\')">5</button><button class="key" onclick="keyPress(\'6\')">6</button><button class="key" onclick="keyPress(\'7\')">7</button><button class="key" onclick="keyPress(\'8\')">8</button><button class="key" onclick="keyPress(\'9\')">9</button><button class="key" onclick="keyPress(\'0\')">0</button></div>';
-  return;
- }
- keyboardTarget.value+=k;
- if(keyboardShift){keyboardShift=false;renderKeyboard();}
-};
-
-function specialInfo(){
- var d=new Date(),key=dateKey(d),e=easterDate(d.getFullYear()),title="",emoji="",message="";
- var easter=dateKey(e);
- if(key==="12-24"||key==="12-25"||key==="12-26"){
-  title=key==="12-24"?"Frohe Weihnachten!":"Frohe Weihnachten!";
-  emoji="🎄✨";
-  message=key==="12-24"?"Wir wünschen euch einen wunderschönen Heiligabend voller Freude und schöner gemeinsamer Momente.":"Wir wünschen euch entspannte und schöne Weihnachtstage im Kreis eurer Familie.";
- }else if(key===dateKey(addDays(e,0))){
-  title="Frohe Ostern!";
-  emoji="🐣🌷";
-  message="Wir wünschen euch ein wunderschönes Osterfest und einen fröhlichen Tag!";
- }else if(key==="12-31"){
-  title="Guten Rutsch!";
-  emoji="🎆";
-  message="Ein Jahr geht zu Ende. Wir wünschen euch einen tollen Jahreswechsel!";
- }else if(key==="01-01"){
-  title="Frohes neues Jahr!";
-  emoji="🎉";
-  message="Wir wünschen euch Gesundheit, Glück und viele schöne Momente im neuen Jahr!";
- }else{
-  for(var i=0;i<birthdays.length;i++){
-   var p=birthdays[i].date.split(".");
-   if(Number(p[0])===d.getDate()&&Number(p[1])===d.getMonth()+1){
-    title="Alles Gute, "+birthdays[i].name+"!";
-    emoji="🎂🎈";
-    message="Wir wünschen dir einen wunderschönen Geburtstag und ein tolles neues Lebensjahr!";
-    break;
-   }
-  }
- }
- if(title){
-  specialDate=key;
-  document.getElementById("specialEmoji").innerHTML=emoji;
-  document.getElementById("specialTitle").innerHTML=escapeHTML(title);
-  document.getElementById("specialText").innerHTML=escapeHTML(message);
-  document.getElementById("specialWidgetHost").innerHTML='<div class="widget" style="width:calc(100% - 12px);text-align:center"><h3>Ein besonderer Tag</h3><div style="font-size:23px">'+emoji+'</div><div style="margin-top:8px">'+escapeHTML(title)+'</div><button onclick="openSpecial()">Ansehen</button></div>';
-  if(!window.hvSpecialShown||window.hvSpecialShown!==key){
-   window.hvSpecialShown=key;
-   window.setTimeout(openSpecial,400);
-  }
- }else{
-  specialDate="";
-  document.getElementById("specialWidgetHost").innerHTML="";
- }
+while(i<tokens.length){var token=tokens[i++];if(!isNaN(Number(token)))values.push(Number(token));else{while(ops.length&&precedence(ops[ops.length-1])>=precedence(token))apply();ops.push(token);}}
+while(ops.length)apply();
+if(values.length!==1||!isFinite(values[0]))throw new Error("Fehler");
+return values[0];
 }
-window.openSpecial=function(){
- if(specialDate)document.getElementById("specialOverlay").className="overlay show";
-};
-window.closeSpecial=function(){
- document.getElementById("specialOverlay").className="overlay";
-};
+function calcEq(){try{var result=calculateExpression(calcVal);calcVal=String(Math.round(result*100000000)/100000000);$("calcOut").innerHTML=escapeHTML(calcVal);}catch(e){$("calcOut").innerHTML="Fehler";}}
 
-updateClock();
-dailyQuote();
-setupCalculator();
-renderCalendar();
-renderShopping();
-renderTasks();
-renderBirthdays();
+/* BESONDERE TAGE */
+function checkSpecial(){
+var d=new Date(),m=d.getMonth()+1,day=d.getDate(),title="",text="";
+if(m===12&&day>=24&&day<=26){title="Frohe Weihnachten! 🎄";text="Wir wünschen der ganzen Familie ein wunderschönes Weihnachtsfest!";}
+else if(m===12&&day===31){title="Guten Rutsch! 🎆";text="Auf ein tolles neues Jahr!";}
+else if(m===1&&day===1){title="Frohes Neues Jahr! ✨";text="Auf ein wunderschönes neues Jahr für die ganze Familie!";}
+else{for(var i=0;i<BDAYS.length;i++){if(BDAYS[i].m+1===m&&BDAYS[i].day===day){title="Alles Gute zum Geburtstag, "+BDAYS[i].n+"! 🎂";text="Wir wünschen dir einen wunderschönen Geburtstag!";}}}
+if(title){
+$("specialTitle").innerHTML=title;$("specialText").innerHTML=text;$("specialBtn").style.display="inline-block";
+var key="hv_special_"+d.getFullYear()+"-"+m+"-"+day;
+try{if(!localStorage.getItem(key))showSpecial(false);}catch(e){showSpecial(false);}
+}else{$("specialBtn").style.display="none";}
+}
+function showSpecial(manual){$("specialOverlay").style.display="block";}
+function closeSpecial(){
+var d=new Date();try{localStorage.setItem("hv_special_"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),"1");}catch(e){}
+$("specialOverlay").style.display="none";
+}
+
+/* EIGENE TASTATUR */
+var kbRows=[["q","w","e","r","t","z","u","i","o","p","ü"],["a","s","d","f","g","h","j","k","l","ö","ä"],["y","x","c","v","b","n","m","ß","-","."]];
+function buildKB(){
+for(var r=0;r<3;r++){var h="";for(var i=0;i<kbRows[r].length;i++){var key=kbRows[r][i],shown=shiftOn?key.toUpperCase():key;h+="<span class='kkey' onclick=\"kbInsert('"+key+"')\">"+shown+"</span>";}$("kbRow"+(r+1)).innerHTML=h;}
+}
+function showKB(field){activeField=field;$("kb").style.display="block";buildKB();}
+function kbInsert(ch){
+if(!activeField)return;if(shiftOn)ch=ch.toUpperCase();
+var s=activeField.value,start=activeField.selectionStart,end=activeField.selectionEnd;
+if(start===null||start===undefined)start=s.length;if(end===null||end===undefined)end=start;
+activeField.value=s.substring(0,start)+ch+s.substring(end);
+var pos=start+ch.length;try{activeField.setSelectionRange(pos,pos);}catch(e){}
+shiftOn=false;buildKB();activeField.focus();
+}
+function kbBack(){
+if(!activeField)return;
+var s=activeField.value,start=activeField.selectionStart,end=activeField.selectionEnd;
+if(start===null||start===undefined)start=s.length;if(end===null||end===undefined)end=start;
+if(start===end&&start>0)start--;
+activeField.value=s.substring(0,start)+s.substring(end);
+try{activeField.setSelectionRange(start,start);}catch(e){}
+activeField.focus();
+}
+function kbEnter(){if(!activeField)return;if(activeField.tagName==="TEXTAREA")kbInsert("\n");else kbDone();}
+function kbShift(){shiftOn=!shiftOn;buildKB();}
+function kbToggleNum(){
+numMode=!numMode;
+if(numMode){
+$("kbRow1").innerHTML="<span class='kkey' onclick=\"kbInsert('1')\">1</span><span class='kkey' onclick=\"kbInsert('2')\">2</span><span class='kkey' onclick=\"kbInsert('3')\">3</span><span class='kkey' onclick=\"kbInsert('4')\">4</span><span class='kkey' onclick=\"kbInsert('5')\">5</span>";
+$("kbRow2").innerHTML="<span class='kkey' onclick=\"kbInsert('6')\">6</span><span class='kkey' onclick=\"kbInsert('7')\">7</span><span class='kkey' onclick=\"kbInsert('8')\">8</span><span class='kkey' onclick=\"kbInsert('9')\">9</span><span class='kkey' onclick=\"kbInsert('0')\">0</span>";
+$("kbRow3").innerHTML="<span class='kkey' onclick=\"kbInsert('.')\">.</span><span class='kkey' onclick=\"kbInsert(',')\">,</span><span class='kkey' onclick=\"kbInsert(':')\">:</span><span class='kkey' onclick=\"kbInsert('@')\">@</span><span class='kkey' onclick=\"kbInsert('-')\">-</span>";
+}else buildKB();
+}
+function kbDone(){$("kb").style.display="none";activeField=null;shiftOn=false;numMode=false;}
+function bindKB(){
+var all=document.querySelectorAll("input,textarea");
+for(var j=0;j<all.length;j++){
+all[j].setAttribute("inputmode","none");
+}
+var els=document.querySelectorAll("input[readonly],textarea[readonly]");
+for(var i=0;i<els.length;i++){
+els[i].addEventListener("focus",function(){showKB(this);});
+els[i].addEventListener("click",function(){showKB(this);});
+}
+}
+
+/* START */
+loadAll();
 loadWeather();
-loadORF();
 loadNBA();
-specialInfo();
+loadORF();
+loadQuote();
+renderBdays();
+buildKB();
+bindKB();
 
-window.setInterval(updateClock,1000);
-window.setInterval(function(){loadWeather();loadORF();},300000);
-window.setInterval(function(){
- var d=new Date();
- if(d.getHours()===0&&d.getMinutes()===0&&d.getSeconds()<2){
-  dailyQuote();
-  specialInfo();
- }
-},1000);
+var d0=new Date();
+curYear=d0.getFullYear();curMonth=d0.getMonth();selectedDate=todayStr();
+renderCal();selectDay(selectedDate);clearEventForm();checkSpecial();
 
-})();
+setInterval(loadWeather,300000);
+setInterval(loadNBA,300000);
+setInterval(loadORF,300000);
 </script>
 </body>
 </html>
